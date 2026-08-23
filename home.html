@@ -1,0 +1,5542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="DriveLux premium car rental"
+    >
+
+    <title>DriveLux | Premium Car Rental</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Manrope", sans-serif;
+    background: #070707;
+    color: #f1eee6;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+:root {
+    --gold: #b9a06a;
+    --gold-light: #d8c08a;
+    --white: #f1eee6;
+    --gray: #969087;
+    --muted: #625d55;
+    --line: rgba(255,255,255,.09);
+    --success: #aeca87;
+}
+
+
+/* =========================================================
+   LOADER
+========================================================= */
+
+.page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: #070707;
+    transition: opacity .7s ease, visibility .7s ease;
+}
+
+.page-loader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-name {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 5px;
+}
+
+.loader-name span {
+    color: var(--gold);
+}
+
+.loader-bar {
+    width: 150px;
+    height: 2px;
+    overflow: hidden;
+    background: #242424;
+}
+
+.loader-bar span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--gold);
+    animation: loaderProgress 1.2s ease forwards;
+}
+
+@keyframes loaderProgress {
+    to {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   GLOBAL BACKGROUND
+========================================================= */
+
+.site-background {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+}
+
+.ambient-glow {
+    position: absolute;
+    width: 560px;
+    height: 560px;
+    top: 15%;
+    right: -120px;
+    border-radius: 50%;
+    background: rgba(185,160,106,.055);
+    filter: blur(120px);
+    animation: ambientMove 9s ease-in-out infinite;
+}
+
+@keyframes ambientMove {
+    0%,100% {
+        transform: translate(0,0) scale(1);
+    }
+
+    50% {
+        transform: translate(-30px,-25px) scale(1.1);
+    }
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    transition:
+        background .35s ease,
+        border .35s ease,
+        backdrop-filter .35s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(7,7,7,.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--gold-light);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 42px;
+}
+
+.nav-links a {
+    position: relative;
+    color: #aaa49a;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color .25s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width .3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--white);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.account-area {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.welcome {
+    color: #aaa49a;
+    font-size: 12px;
+}
+
+.logout {
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #817b73;
+    font-size: 11px;
+    transition: .25s ease;
+}
+
+.logout:hover {
+    color: var(--gold);
+    border-color: rgba(185,160,106,.25);
+}
+
+.mobile-button {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    background: rgba(0,0,0,.25);
+    color: white;
+    font-size: 20px;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    position: relative;
+    height: 780px;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.hero-image {
+    position: absolute;
+    inset: -3%;
+    z-index: -3;
+    transition: transform .2s ease;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter:
+        brightness(.38)
+        contrast(1.08)
+        saturate(.65);
+    transform: scale(1.07);
+    animation: heroZoom 10s ease-out forwards;
+}
+
+@keyframes heroZoom {
+    from {
+        transform: scale(1.14);
+    }
+
+    to {
+        transform: scale(1.03);
+    }
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.76),
+            rgba(0,0,0,.14) 62%,
+            rgba(0,0,0,.58)
+        ),
+        linear-gradient(
+            to top,
+            rgba(0,0,0,.82),
+            transparent 55%
+        );
+}
+
+.hero-light {
+    position: absolute;
+    width: 190px;
+    height: 150%;
+    top: -25%;
+    left: -45%;
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(216,192,138,.11),
+            transparent
+        );
+    transform: rotate(17deg);
+    filter: blur(8px);
+    animation: lightSweep 8s 2s ease-in-out infinite;
+}
+
+@keyframes lightSweep {
+
+    0% {
+        left: -45%;
+    }
+
+    45%,100% {
+        left: 125%;
+    }
+}
+
+.hero-content {
+    margin-left: 8%;
+    max-width: 650px;
+    animation:
+        heroIn
+        1s
+        .7s
+        cubic-bezier(.16,1,.3,1)
+        both;
+}
+
+@keyframes heroIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-small {
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 21px;
+}
+
+.hero-title {
+    font-size: clamp(65px,9vw,125px);
+    line-height: .84;
+    font-weight: 600;
+    letter-spacing: -7px;
+}
+
+.hero-title span {
+    display: block;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,.85);
+}
+
+.hero-text {
+    max-width: 450px;
+    margin-top: 27px;
+    color: #aaa49a;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+    padding: 15px 20px;
+    background: var(--gold);
+    color: #080706;
+    border: 1px solid var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: .3s ease;
+}
+
+.hero-button span {
+    font-size: 18px;
+}
+
+.hero-button:hover {
+    background: var(--gold-light);
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px rgba(185,160,106,.16);
+}
+
+
+/* =========================================================
+   CARS SECTION
+========================================================= */
+
+.cars-section {
+    padding: 140px 6% 160px;
+    background: #090909;
+    border-top: 1px solid var(--line);
+}
+
+.section-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 45px;
+}
+
+.section-label {
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 19px;
+}
+
+.section-title {
+    font-size: clamp(56px,7vw,105px);
+    line-height: .84;
+    letter-spacing: -6px;
+    font-weight: 600;
+}
+
+.section-title span {
+    color: var(--gold);
+}
+
+.section-description {
+    max-width: 390px;
+    color: #817b72;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* =========================================================
+   FILTER
+========================================================= */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.filter {
+    padding: 10px 16px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 30px;
+    background: transparent;
+    color: #827c73;
+    font-size: 10px;
+    font-weight: 500;
+    transition: .3s ease;
+}
+
+.filter.active,
+.filter:hover {
+    color: #080706;
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+.search {
+    width: 320px;
+    height: 47px;
+    padding: 0 15px;
+    border: 1px solid rgba(255,255,255,.1);
+    outline: none;
+    background: rgba(255,255,255,.025);
+    color: white;
+    font-size: 12px;
+}
+
+.search::placeholder {
+    color: #555149;
+}
+
+.search:focus {
+    border-color: rgba(185,160,106,.5);
+}
+
+
+/* =========================================================
+   CAR GRID
+========================================================= */
+
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 26px;
+}
+
+.car-card {
+    background: #0d0d0d;
+    border: 1px solid rgba(255,255,255,.08);
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition:
+        transform .4s ease,
+        border-color .3s ease;
+    animation: cardReveal .7s ease both;
+}
+
+@keyframes cardReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.car-card:hover {
+    border-color: rgba(185,160,106,.35);
+}
+
+.car-card.hidden {
+    display: none;
+}
+
+.car-image {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    background: #111;
+}
+
+.car-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.76) saturate(.72);
+    transition:
+        transform .8s ease,
+        filter .8s ease;
+}
+
+.car-card:hover .car-image img {
+    transform: scale(1.07);
+    filter: brightness(.9) saturate(.9);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,.6),
+            transparent 50%
+        );
+}
+
+.tag {
+    position: absolute;
+    top: 17px;
+    left: 17px;
+    padding: 7px 10px;
+    border: 1px solid rgba(255,255,255,.16);
+    background: rgba(0,0,0,.38);
+    color: var(--gold-light);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.number {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    color: rgba(255,255,255,.42);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.available {
+    position: absolute;
+    left: 17px;
+    bottom: 17px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: rgba(255,255,255,.72);
+    font-size: 9px;
+}
+
+.available-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 9px rgba(174,202,135,.5);
+    animation: availablePulse 2s ease-in-out infinite;
+}
+
+@keyframes availablePulse {
+
+    50% {
+        transform: scale(1.3);
+        opacity: .65;
+    }
+}
+
+.car-info {
+    padding: 23px;
+}
+
+.brand {
+    color: #6c665e;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 7px;
+}
+
+.car-info h3 {
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 15px;
+}
+
+.spec {
+    padding: 7px 9px;
+    background: rgba(255,255,255,.035);
+    color: #79736a;
+    font-size: 9px;
+}
+
+.car-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(255,255,255,.07);
+}
+
+.price {
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.price span {
+    color: #686259;
+    font-size: 10px;
+}
+
+.details {
+    color: #9c968d;
+    font-size: 10px;
+    font-weight: 500;
+    transition: .25s ease;
+}
+
+.details span {
+    color: var(--gold);
+    font-size: 15px;
+    margin-left: 5px;
+}
+
+.details:hover {
+    color: white;
+}
+
+.no-results {
+    display: none;
+    padding: 60px 20px;
+    border: 1px solid var(--line);
+    text-align: center;
+    color: #777168;
+    font-size: 13px;
+}
+
+.no-results.show {
+    display: block;
+}
+
+
+/* =========================================================
+   PREMIUM 3D ABOUT
+========================================================= */
+
+.about-section {
+
+    position: relative;
+
+    min-height: 900px;
+
+    padding: 160px 6%;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 18% 50%,
+            rgba(185,160,106,.06),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(185,160,106,.025),
+            transparent 30%
+        ),
+        #080808;
+
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.about-section::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            115deg,
+            transparent 0 42%,
+            rgba(216,192,138,.035) 50%,
+            transparent 58%
+        );
+
+    transform: translateX(-100%);
+
+    animation:
+        aboutSweep
+        9s
+        ease-in-out
+        infinite;
+
+    pointer-events: none;
+}
+
+@keyframes aboutSweep {
+
+    0%,55%,100% {
+        transform: translateX(-100%);
+    }
+
+    75% {
+        transform: translateX(100%);
+    }
+}
+
+
+/* =========================================================
+   ABOUT LIGHT
+========================================================= */
+
+.about-light {
+
+    position: absolute;
+
+    width: 680px;
+    height: 680px;
+
+    left: 15%;
+    top: 50%;
+
+    transform: translate(-50%,-50%);
+
+    border-radius: 50%;
+
+    background:
+        rgba(185,160,106,.06);
+
+    filter: blur(120px);
+
+    animation:
+        aboutLightPulse
+        7s
+        ease-in-out
+        infinite;
+
+    pointer-events: none;
+}
+
+@keyframes aboutLightPulse {
+
+    0%,100% {
+        transform:
+            translate(-50%,-50%)
+            scale(.88);
+
+        opacity: .5;
+    }
+
+    50% {
+        transform:
+            translate(-50%,-50%)
+            scale(1.08);
+
+        opacity: 1;
+    }
+}
+
+.about-light-two {
+
+    left: auto;
+
+    right: 4%;
+
+    top: 75%;
+
+    width: 420px;
+    height: 420px;
+
+    background:
+        rgba(185,160,106,.035);
+
+    animation:
+        aboutLightTwo
+        9s
+        ease-in-out
+        infinite;
+}
+
+@keyframes aboutLightTwo {
+
+    0%,100% {
+        transform:
+            scale(.85)
+            translate(0,0);
+
+        opacity: .35;
+    }
+
+    50% {
+        transform:
+            scale(1.1)
+            translate(-25px,-20px);
+
+        opacity: .8;
+    }
+}
+
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+.about-particles {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+}
+
+.about-particles span {
+
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background:
+        var(--gold-light);
+
+    box-shadow:
+        0 0 15px
+        rgba(216,192,138,.5);
+
+    opacity: .35;
+
+    animation:
+        particleFloat
+        6s
+        ease-in-out
+        infinite;
+}
+
+.about-particles span:nth-child(1) {
+    left: 7%;
+    top: 25%;
+}
+
+.about-particles span:nth-child(2) {
+    left: 22%;
+    top: 72%;
+    animation-delay: 1.2s;
+}
+
+.about-particles span:nth-child(3) {
+    left: 38%;
+    top: 18%;
+    animation-delay: 2s;
+}
+
+.about-particles span:nth-child(4) {
+    left: 57%;
+    top: 82%;
+    animation-delay: .7s;
+}
+
+.about-particles span:nth-child(5) {
+    left: 72%;
+    top: 20%;
+    animation-delay: 2.5s;
+}
+
+.about-particles span:nth-child(6) {
+    left: 84%;
+    top: 65%;
+    animation-delay: 1.4s;
+}
+
+.about-particles span:nth-child(7) {
+    left: 92%;
+    top: 35%;
+    animation-delay: 3s;
+}
+
+.about-particles span:nth-child(8) {
+    left: 50%;
+    top: 45%;
+    animation-delay: 1.8s;
+}
+
+@keyframes particleFloat {
+
+    0%,100% {
+        transform:
+            translateY(0)
+            scale(.8);
+
+        opacity: .25;
+    }
+
+    50% {
+        transform:
+            translateY(-30px)
+            scale(1.5);
+
+        opacity: .8;
+    }
+}
+
+
+/* =========================================================
+   ABOUT CONTAINER
+========================================================= */
+
+.about-container {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        .95fr 1.05fr;
+
+    gap: 90px;
+
+    align-items: center;
+}
+
+
+/* =========================================================
+   3D VISUAL
+========================================================= */
+
+.about-visual {
+
+    position: relative;
+
+    height: 560px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    perspective: 1400px;
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform .15s ease-out;
+
+    will-change: transform;
+}
+
+
+/* =========================================================
+   CORE
+========================================================= */
+
+.about-glow {
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(185,160,106,.12);
+
+    filter:
+        blur(85px);
+
+    animation:
+        coreGlow
+        4.5s
+        ease-in-out
+        infinite;
+}
+
+@keyframes coreGlow {
+
+    0%,100% {
+        transform: scale(.82);
+        opacity: .5;
+    }
+
+    50% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+}
+
+
+.about-core {
+
+    position: relative;
+
+    z-index: 3;
+
+    width: 285px;
+    height: 285px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(216,192,138,.09),
+            rgba(10,10,10,.94) 66%
+        );
+
+    border:
+        1px solid
+        rgba(185,160,106,.42);
+
+    box-shadow:
+        inset 0 0 80px
+        rgba(185,160,106,.05),
+
+        0 35px 90px
+        rgba(0,0,0,.5);
+
+    transform:
+        translateZ(80px);
+
+    animation:
+        aboutCoreFloat
+        5s
+        ease-in-out
+        infinite;
+
+    transform-style:
+        preserve-3d;
+
+    overflow: hidden;
+}
+
+@keyframes aboutCoreFloat {
+
+    0%,100% {
+        transform:
+            translateZ(80px)
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateZ(105px)
+            translateY(-11px);
+    }
+}
+
+
+.core-shine {
+
+    position: absolute;
+
+    width: 110px;
+    height: 170%;
+
+    top: -35%;
+    left: -70%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.18),
+            transparent
+        );
+
+    transform: rotate(20deg);
+
+    filter: blur(8px);
+
+    animation:
+        coreShine
+        5.5s
+        1s
+        ease-in-out
+        infinite;
+}
+
+@keyframes coreShine {
+
+    0%,35% {
+        left: -70%;
+    }
+
+    70%,100% {
+        left: 140%;
+    }
+}
+
+
+.about-emblem {
+
+    width: 80px;
+    height: 80px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid
+        var(--gold);
+
+    border-radius: 50%;
+
+    color:
+        var(--gold-light);
+
+    font-size: 22px;
+
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    box-shadow:
+        0 0 35px
+        rgba(185,160,106,.08);
+
+    transform:
+        translateZ(30px);
+}
+
+
+.about-core-title {
+
+    margin-top: 19px;
+
+    font-size: 25px;
+
+    font-weight: 600;
+
+    letter-spacing: 4px;
+
+    transform:
+        translateZ(20px);
+}
+
+.about-core-title span {
+    color: var(--gold);
+}
+
+
+.about-core-subtitle {
+
+    margin-top: 9px;
+
+    color: #686259;
+
+    font-size: 8px;
+
+    letter-spacing: 3px;
+
+    transform:
+        translateZ(15px);
+}
+
+
+.core-line {
+
+    width: 75px;
+
+    height: 1px;
+
+    margin-top: 16px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--gold),
+            transparent
+        );
+
+    animation:
+        linePulse
+        3s
+        ease-in-out
+        infinite;
+}
+
+@keyframes linePulse {
+
+    0%,100% {
+        transform: scaleX(.6);
+        opacity: .45;
+    }
+
+    50% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   ORBITS
+========================================================= */
+
+.about-orbit {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    border:
+        1px solid
+        rgba(185,160,106,.16);
+
+    transform-style:
+        preserve-3d;
+
+    pointer-events: none;
+}
+
+.orbit-one {
+
+    width: 400px;
+    height: 185px;
+
+    transform:
+        rotateX(67deg);
+
+    animation:
+        orbitOne
+        10s
+        linear
+        infinite;
+}
+
+.orbit-two {
+
+    width: 470px;
+    height: 220px;
+
+    border-color:
+        rgba(255,255,255,.07);
+
+    transform:
+        rotateY(65deg);
+
+    animation:
+        orbitTwo
+        13s
+        linear
+        infinite reverse;
+}
+
+.orbit-three {
+
+    width: 540px;
+    height: 270px;
+
+    border-color:
+        rgba(185,160,106,.08);
+
+    transform:
+        rotateX(70deg)
+        rotateY(15deg);
+
+    animation:
+        orbitThree
+        16s
+        linear
+        infinite;
+}
+
+@keyframes orbitOne {
+
+    from {
+        transform:
+            rotateX(67deg)
+            rotateZ(0);
+    }
+
+    to {
+        transform:
+            rotateX(67deg)
+            rotateZ(360deg);
+    }
+}
+
+@keyframes orbitTwo {
+
+    from {
+        transform:
+            rotateY(65deg)
+            rotateZ(360deg);
+    }
+
+    to {
+        transform:
+            rotateY(65deg)
+            rotateZ(0);
+    }
+}
+
+@keyframes orbitThree {
+
+    from {
+        transform:
+            rotateX(70deg)
+            rotateY(15deg)
+            rotateZ(0);
+    }
+
+    to {
+        transform:
+            rotateX(70deg)
+            rotateY(15deg)
+            rotateZ(360deg);
+    }
+}
+
+
+/* =========================================================
+   ORBIT DOTS
+========================================================= */
+
+.orbit-dot {
+
+    position: absolute;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background:
+        var(--gold-light);
+
+    box-shadow:
+        0 0 18px
+        rgba(216,192,138,.4);
+}
+
+.dot-one {
+    top: 18px;
+    left: 34%;
+    animation:
+        dotFloat
+        3.7s
+        ease-in-out
+        infinite;
+}
+
+.dot-two {
+    right: 20px;
+    top: 43%;
+    animation:
+        dotFloat
+        4.2s
+        .7s
+        ease-in-out
+        infinite;
+}
+
+.dot-three {
+    bottom: 18px;
+    left: 23%;
+    animation:
+        dotFloat
+        4.5s
+        1.2s
+        ease-in-out
+        infinite;
+}
+
+@keyframes dotFloat {
+
+    0%,100% {
+        transform:
+            translateY(0)
+            scale(1);
+
+        opacity: .55;
+    }
+
+    50% {
+        transform:
+            translateY(-10px)
+            scale(1.25);
+
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   INNER RING
+========================================================= */
+
+.inner-ring {
+
+    position: absolute;
+
+    width: 330px;
+    height: 330px;
+
+    border-radius: 50%;
+
+    border:
+        1px dashed
+        rgba(185,160,106,.18);
+
+    transform:
+        rotateX(65deg);
+
+    animation:
+        innerRing
+        18s
+        linear
+        infinite reverse;
+
+    transform-style:
+        preserve-3d;
+}
+
+@keyframes innerRing {
+
+    from {
+        transform:
+            rotateX(65deg)
+            rotateZ(0);
+    }
+
+    to {
+        transform:
+            rotateX(65deg)
+            rotateZ(360deg);
+    }
+}
+
+
+/* =========================================================
+   FLOATING NUMBERS
+========================================================= */
+
+.floating-number {
+
+    position: absolute;
+
+    color:
+        rgba(216,192,138,.38);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    z-index: 4;
+
+    animation:
+        floatingNumber
+        4s
+        ease-in-out
+        infinite;
+}
+
+.number-one {
+    top: 24%;
+    left: 14%;
+}
+
+.number-two {
+    top: 62%;
+    right: 12%;
+    animation-delay: 1s;
+}
+
+.number-three {
+    bottom: 14%;
+    left: 24%;
+    animation-delay: 2s;
+}
+
+@keyframes floatingNumber {
+
+    0%,100% {
+        transform:
+            translateY(0);
+
+        opacity: .35;
+    }
+
+    50% {
+        transform:
+            translateY(-13px);
+
+        opacity: .9;
+    }
+}
+
+
+/* =========================================================
+   FLOATING 3D CARDS
+========================================================= */
+
+.floating-card {
+
+    position:
+        absolute;
+
+    z-index:
+        8;
+
+    min-width:
+        130px;
+
+    padding:
+        13px 15px;
+
+    background:
+        rgba(14,14,13,.74);
+
+    border:
+        1px solid
+        rgba(185,160,106,.2);
+
+    backdrop-filter:
+        blur(14px);
+
+    -webkit-backdrop-filter:
+        blur(14px);
+
+    box-shadow:
+        0 20px 40px
+        rgba(0,0,0,.3);
+
+    transform-style:
+        preserve-3d;
+
+    animation:
+        floatingCard
+        5s
+        ease-in-out
+        infinite;
+}
+
+.floating-card span {
+
+    display:
+        block;
+
+    color:
+        var(--gold);
+
+    font-size:
+        8px;
+
+    letter-spacing:
+        2px;
+
+    margin-bottom:
+        6px;
+}
+
+.floating-card strong {
+
+    display:
+        block;
+
+    color:
+        #e3ddd3;
+
+    font-size:
+        12px;
+
+    font-weight:
+        600;
+
+    letter-spacing:
+        1px;
+}
+
+.floating-card small {
+
+    display:
+        block;
+
+    color:
+        #676159;
+
+    font-size:
+        7px;
+
+    letter-spacing:
+        1.5px;
+
+    margin-top:
+        4px;
+}
+
+.floating-card-one {
+
+    top:
+        17%;
+
+    left:
+        4%;
+
+    transform:
+        translateZ(100px)
+        rotateY(12deg);
+}
+
+.floating-card-two {
+
+    right:
+        1%;
+
+    top:
+        39%;
+
+    animation-delay:
+        1.2s;
+
+    transform:
+        translateZ(110px)
+        rotateY(-12deg);
+}
+
+.floating-card-three {
+
+    left:
+        8%;
+
+    bottom:
+        12%;
+
+    animation-delay:
+        2.2s;
+
+    transform:
+        translateZ(95px)
+        rotateY(10deg);
+}
+
+@keyframes floatingCard {
+
+    0%,100% {
+        translate:
+            0 0;
+    }
+
+    50% {
+        translate:
+            0 -13px;
+    }
+}
+
+
+/* =========================================================
+   ABOUT TEXT
+========================================================= */
+
+.about-content {
+    max-width: 650px;
+}
+
+.about-label {
+
+    color:
+        var(--gold-light);
+
+    font-size:
+        11px;
+
+    font-weight:
+        600;
+
+    letter-spacing:
+        4px;
+
+    margin-bottom:
+        20px;
+}
+
+.about-title {
+
+    font-size:
+        clamp(
+            58px,
+            7vw,
+            105px
+        );
+
+    line-height:
+        .84;
+
+    letter-spacing:
+        -6px;
+
+    font-weight:
+        600;
+}
+
+.about-title span {
+
+    display:
+        block;
+
+    color:
+        var(--gold);
+}
+
+.about-description {
+
+    max-width:
+        560px;
+
+    margin-top:
+        28px;
+
+    color:
+        #888178;
+
+    font-size:
+        14px;
+
+    line-height:
+        2;
+}
+
+
+/* =========================================================
+   EXPERIENCE PANEL
+========================================================= */
+
+.experience-panel {
+
+    position:
+        relative;
+
+    margin-top:
+        30px;
+
+    padding:
+        21px;
+
+    border:
+        1px solid
+        rgba(185,160,106,.18);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(185,160,106,.04),
+            rgba(255,255,255,.012)
+        );
+
+    overflow:
+        hidden;
+}
+
+.experience-panel::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    top:
+        0;
+
+    left:
+        -100%;
+
+    width:
+        60%;
+
+    height:
+        100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(216,192,138,.07),
+            transparent
+        );
+
+    transform:
+        skewX(-20deg);
+
+    animation:
+        experienceSweep
+        6s
+        2s
+        ease-in-out
+        infinite;
+}
+
+@keyframes experienceSweep {
+
+    0%,55% {
+        left:
+            -100%;
+    }
+
+    80%,100% {
+        left:
+            150%;
+    }
+}
+
+.experience-top {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    color:
+        var(--gold-light);
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        2px;
+}
+
+.experience-line {
+
+    width:
+        100%;
+
+    height:
+        1px;
+
+    margin:
+        14px 0;
+
+    background:
+        rgba(255,255,255,.08);
+}
+
+.experience-panel p {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    color:
+        #777168;
+
+    font-size:
+        11px;
+
+    line-height:
+        1.8;
+}
+
+
+/* =========================================================
+   ABOUT STATS
+========================================================= */
+
+.about-stats {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:
+        15px;
+
+    margin-top:
+        40px;
+
+    padding-top:
+        24px;
+
+    border-top:
+        1px solid
+        var(--line);
+}
+
+.about-stat strong {
+
+    display:
+        block;
+
+    color:
+        var(--gold-light);
+
+    font-size:
+        31px;
+
+    font-weight:
+        600;
+
+    line-height:
+        1;
+}
+
+.about-stat span {
+
+    display:
+        block;
+
+    margin-top:
+        9px;
+
+    color:
+        #656058;
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        1.6px;
+}
+
+
+/* =========================================================
+   ABOUT FEATURES
+========================================================= */
+
+.about-features {
+
+    display:
+        grid;
+
+    gap:
+        12px;
+
+    margin-top:
+        33px;
+}
+
+.about-feature {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        50px 1fr;
+
+    gap:
+        16px;
+
+    align-items:
+        start;
+
+    padding:
+        19px;
+
+    background:
+        rgba(255,255,255,.018);
+
+    border:
+        1px solid
+        rgba(255,255,255,.07);
+
+    transform:
+        translateY(25px);
+
+    opacity:
+        0;
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        background .35s ease;
+}
+
+.about-feature.in-view {
+
+    animation:
+        aboutFeatureIn
+        .7s
+        cubic-bezier(.16,1,.3,1)
+        forwards;
+}
+
+@keyframes aboutFeatureIn {
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0);
+    }
+}
+
+.about-feature:hover {
+
+    transform:
+        translateX(7px)
+        translateZ(10px);
+
+    border-color:
+        rgba(185,160,106,.28);
+
+    background:
+        rgba(185,160,106,.025);
+}
+
+.feature-icon {
+
+    width:
+        44px;
+
+    height:
+        44px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border:
+        1px solid
+        rgba(185,160,106,.25);
+
+    color:
+        var(--gold-light);
+
+    font-size:
+        9px;
+
+    letter-spacing:
+        1px;
+}
+
+.about-feature h3 {
+
+    font-size:
+        15px;
+
+    font-weight:
+        500;
+
+    margin-bottom:
+        7px;
+}
+
+.about-feature p {
+
+    color:
+        #777168;
+
+    font-size:
+        11px;
+
+    line-height:
+        1.7;
+}
+
+
+/* =========================================================
+   HOW IT WORKS
+========================================================= */
+
+.how-title {
+
+    margin-top:
+        40px;
+
+    margin-bottom:
+        18px;
+
+    color:
+        var(--gold-light);
+
+    font-size:
+        10px;
+
+    font-weight:
+        600;
+
+    letter-spacing:
+        3px;
+}
+
+.process-track {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        1fr 35px 1fr 35px 1fr;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+}
+
+.process-step {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        11px;
+
+    padding:
+        12px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.06);
+
+    background:
+        rgba(255,255,255,.018);
+
+    transition:
+        .3s ease;
+}
+
+.process-step:hover {
+
+    border-color:
+        rgba(185,160,106,.25);
+
+    transform:
+        translateY(-4px)
+        translateZ(10px);
+}
+
+.process-number {
+
+    min-width:
+        30px;
+
+    height:
+        30px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border:
+        1px solid
+        rgba(185,160,106,.25);
+
+    color:
+        var(--gold-light);
+
+    font-size:
+        8px;
+}
+
+.process-step h4 {
+
+    color:
+        #d2ccc2;
+
+    font-size:
+        11px;
+
+    font-weight:
+        500;
+}
+
+.process-step p {
+
+    margin-top:
+        4px;
+
+    color:
+        #5f5951;
+
+    font-size:
+        8px;
+}
+
+.process-connector {
+
+    height:
+        1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(185,160,106,.4),
+            transparent
+        );
+
+    position:
+        relative;
+}
+
+.process-connector::after {
+
+    content:
+        "→";
+
+    position:
+        absolute;
+
+    top:
+        50%;
+
+    left:
+        50%;
+
+    transform:
+        translate(-50%,-55%);
+
+    color:
+        var(--gold);
+
+    font-size:
+        12px;
+
+    background:
+        #080808;
+
+    padding:
+        0 3px;
+}
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.cta {
+
+    position:
+        relative;
+
+    min-height:
+        560px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    text-align:
+        center;
+
+    overflow:
+        hidden;
+
+    border-top:
+        1px solid
+        var(--line);
+}
+
+.cta-light {
+
+    position:
+        absolute;
+
+    width:
+        460px;
+
+    height:
+        460px;
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(185,160,106,.06);
+
+    filter:
+        blur(100px);
+
+    animation:
+        ctaGlow
+        6s
+        ease-in-out
+        infinite;
+}
+
+@keyframes ctaGlow {
+
+    50% {
+        transform:
+            scale(1.15);
+    }
+}
+
+.cta-content {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+}
+
+.cta-content h2 {
+
+    font-size:
+        clamp(
+            52px,
+            7vw,
+            105px
+        );
+
+    line-height:
+        .84;
+
+    letter-spacing:
+        -6px;
+}
+
+.cta-content h2 span {
+
+    display:
+        block;
+
+    color:
+        var(--gold);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+
+    min-height:
+        100px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        20px;
+
+    padding:
+        28px 6%;
+
+    border-top:
+        1px solid
+        var(--line);
+
+    color:
+        #605b54;
+
+    font-size:
+        10px;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width:1100px) {
+
+    .nav-links,
+    .account-area {
+        display: none;
+    }
+
+    .mobile-button {
+        display: block;
+    }
+
+    .car-grid {
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .toolbar {
+        flex-direction:
+            column;
+
+        align-items:
+            flex-start;
+    }
+
+    .search {
+        width: 100%;
+        max-width: 380px;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 65px;
+    }
+
+    .about-visual {
+        height: 500px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width:650px) {
+
+    .navbar {
+        height: 76px;
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 19px;
+        letter-spacing: 3px;
+    }
+
+    .hero {
+        height: 680px;
+        min-height: 680px;
+    }
+
+    .hero-content {
+        margin: 0 7%;
+    }
+
+    .hero-small {
+        font-size: 9px;
+    }
+
+    .hero-title {
+        font-size: 57px;
+        letter-spacing: -4px;
+    }
+
+    .hero-text {
+        font-size: 12px;
+    }
+
+    .cars-section {
+        padding: 100px 5% 120px;
+    }
+
+    .section-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .section-label {
+        font-size: 9px;
+    }
+
+    .section-title {
+        font-size: 55px;
+        letter-spacing: -4px;
+    }
+
+    .section-description {
+        font-size: 12px;
+    }
+
+    .filters {
+        gap: 7px;
+    }
+
+    .filter {
+        padding: 9px 13px;
+        font-size: 9px;
+    }
+
+    .car-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .car-image {
+        height: 290px;
+    }
+
+    .about-section {
+        padding: 100px 5%;
+    }
+
+    .about-visual {
+        height: 390px;
+    }
+
+    .about-core {
+        width: 210px;
+        height: 210px;
+    }
+
+    .about-emblem {
+        width: 60px;
+        height: 60px;
+        font-size: 17px;
+    }
+
+    .about-core-title {
+        font-size: 18px;
+        letter-spacing: 3px;
+    }
+
+    .about-core-subtitle {
+        font-size: 6px;
+        letter-spacing: 2px;
+    }
+
+    .inner-ring {
+        width: 245px;
+        height: 245px;
+    }
+
+    .orbit-one {
+        width: 280px;
+        height: 125px;
+    }
+
+    .orbit-two {
+        width: 325px;
+        height: 150px;
+    }
+
+    .orbit-three {
+        width: 370px;
+        height: 175px;
+    }
+
+    .floating-card {
+        min-width: 100px;
+        padding: 10px 11px;
+    }
+
+    .floating-card strong {
+        font-size: 9px;
+    }
+
+    .floating-card small {
+        font-size: 6px;
+    }
+
+    .floating-card-one {
+        left: 0;
+        top: 15%;
+    }
+
+    .floating-card-two {
+        right: 0;
+        top: 40%;
+    }
+
+    .floating-card-three {
+        left: 3%;
+        bottom: 8%;
+    }
+
+    .about-title {
+        font-size: 54px;
+        letter-spacing: -4px;
+    }
+
+    .about-description {
+        font-size: 12px;
+    }
+
+    .about-stats {
+        gap: 10px;
+    }
+
+    .about-stat strong {
+        font-size: 24px;
+    }
+
+    .about-stat span {
+        font-size: 7px;
+    }
+
+    .process-track {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .process-connector {
+        display: none;
+    }
+
+    .process-step {
+        padding: 15px;
+    }
+
+    footer {
+        flex-direction:
+            column;
+
+        text-align:
+            center;
+
+        font-size:
+            10px;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width:380px) {
+
+    .hero-title {
+        font-size: 50px;
+    }
+
+    .section-title {
+        font-size: 48px;
+    }
+
+    .car-image {
+        height: 260px;
+    }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration:
+            .01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            .01ms !important;
+    }
+
+}
+
+
+
+/* =========================================================
+   PREMIUM NAVIGATION OVERRIDES
+========================================================= */
+
+.premium-navbar {
+    height: 82px;
+    padding: 0 4.5%;
+    background: transparent;
+    border-bottom: 0;
+}
+
+.nav-shell {
+    width: 100%;
+    min-height: 62px;
+    padding: 9px 12px 9px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    border: 1px solid rgba(255,255,255,.10);
+    background: rgba(10,10,10,.72);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 18px 45px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.03);
+    transition: .35s ease;
+}
+
+.navbar.scrolled .nav-shell {
+    background: rgba(8,8,8,.94);
+    border-color: rgba(185,160,106,.18);
+    box-shadow: 0 18px 50px rgba(0,0,0,.36);
+}
+
+.nav-logo {
+    position: relative;
+    z-index: 4;
+    font-size: 22px;
+    letter-spacing: 4px;
+    padding: 8px 4px;
+}
+
+.nav-logo::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    bottom: 1px;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+    animation: navLogoLine 3s ease-in-out infinite;
+}
+
+@keyframes navLogoLine {
+    0%,100% { width: 22px; opacity: .45; }
+    50% { width: 54px; opacity: 1; }
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    border: 1px solid rgba(255,255,255,.055);
+    background: rgba(255,255,255,.018);
+}
+
+.nav-link {
+    padding: 11px 15px;
+    color: #918b82 !important;
+    border: 1px solid transparent;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: .3px;
+    transition: .3s ease;
+}
+
+.nav-link::after {
+    display: none !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #f1eee6 !important;
+    border-color: rgba(185,160,106,.18);
+    background: rgba(185,160,106,.07);
+    box-shadow: inset 0 0 20px rgba(185,160,106,.025);
+}
+
+.account-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.welcome {
+    padding: 9px 12px;
+    color: #aaa49a;
+    font-size: 11px;
+    border-left: 1px solid rgba(255,255,255,.08);
+}
+
+.booking-nav-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 13px;
+    border: 1px solid rgba(185,160,106,.35);
+    background: linear-gradient(135deg, rgba(185,160,106,.13), rgba(185,160,106,.045));
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    overflow: hidden;
+    transition: .3s ease;
+}
+
+.booking-nav-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.10), transparent);
+    transform: skewX(-20deg);
+    animation: bookingSweep 4.5s 1s ease-in-out infinite;
+}
+
+@keyframes bookingSweep {
+    0%,55% { left: -120%; }
+    80%,100% { left: 150%; }
+}
+
+.booking-nav-button:hover {
+    color: white;
+    border-color: var(--gold);
+    background: rgba(185,160,106,.10);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(185,160,106,.10);
+}
+
+.booking-nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 10px rgba(174,202,135,.45);
+}
+
+.premium-navbar .logout {
+    padding: 9px 11px;
+    color: #827b72;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    border: 1px solid rgba(255,255,255,.05);
+}
+
+.premium-navbar .logout:hover {
+    color: white;
+    border-color: rgba(185,160,106,.22);
+    background: rgba(255,255,255,.025);
+}
+
+.mobile-button {
+    position: relative;
+    z-index: 10;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.025);
+}
+
+.mobile-button span {
+    display: block;
+    width: 17px;
+    height: 1px;
+    background: #ddd7cd;
+    transition: .3s ease;
+}
+
+.mobile-button.open span:first-child {
+    transform: translateY(3px) rotate(45deg);
+}
+
+.mobile-button.open span:last-child {
+    transform: translateY(-3px) rotate(-45deg);
+}
+
+/* =========================================================
+   PREMIUM CONTACT
+========================================================= */
+
+.premium-contact {
+    min-height: 720px;
+    padding: 110px 6%;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(185,160,106,.055), transparent 30%),
+        radial-gradient(circle at 82% 50%, rgba(185,160,106,.045), transparent 28%),
+        #070707;
+    border-top: 1px solid var(--line);
+}
+
+.premium-contact::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 35%, rgba(216,192,138,.04) 50%, transparent 65%);
+    transform: translateX(-100%);
+    animation: contactSweep 9s 1s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes contactSweep {
+    0%,55% { transform: translateX(-100%); }
+    75%,100% { transform: translateX(100%); }
+}
+
+.contact-grid-glow {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    right: -120px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: rgba(185,160,106,.055);
+    filter: blur(110px);
+    animation: contactGlow 7s ease-in-out infinite;
+}
+
+@keyframes contactGlow {
+    0%,100% { transform: translateY(-50%) scale(.88); opacity: .45; }
+    50% { transform: translateY(-50%) scale(1.08); opacity: 1; }
+}
+
+.contact-frame {
+    position: relative;
+    z-index: 2;
+    width: min(1400px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr .85fr;
+    gap: 70px;
+    align-items: center;
+    padding: 46px;
+    border: 1px solid rgba(255,255,255,.08);
+    background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+    box-shadow: 0 35px 90px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.02);
+    overflow: hidden;
+}
+
+.contact-frame::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(185,160,106,.08);
+    pointer-events: none;
+}
+
+.contact-left,
+.contact-right {
+    position: relative;
+    z-index: 3;
+}
+
+.contact-kicker {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.contact-title {
+    font-size: clamp(54px, 7vw, 100px);
+    line-height: .86;
+    letter-spacing: -5px;
+    font-weight: 600;
+}
+
+.contact-title span {
+    display: block;
+    color: var(--gold);
+}
+
+.contact-copy {
+    max-width: 590px;
+    margin-top: 27px;
+    color: #8b847b;
+    font-size: 13px;
+    line-height: 1.95;
+}
+
+.contact-points {
+    display: grid;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.contact-point {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px;
+    border: 1px solid rgba(255,255,255,.06);
+    background: rgba(255,255,255,.015);
+    transition: .3s ease;
+}
+
+.contact-point:hover {
+    transform: translateX(7px);
+    border-color: rgba(185,160,106,.23);
+    background: rgba(185,160,106,.025);
+}
+
+.contact-point-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    border: 1px solid rgba(185,160,106,.23);
+    color: var(--gold-light);
+    font-size: 8px;
+}
+
+.contact-point span {
+    display: block;
+    color: #5d5750;
+    font-size: 8px;
+    letter-spacing: 1.7px;
+    margin-bottom: 5px;
+}
+
+.contact-point strong {
+    color: #d4cec4;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.contact-right {
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1100px;
+}
+
+.contact-orbit {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(185,160,106,.13);
+    transform-style: preserve-3d;
+}
+
+.orbit-a {
+    width: 390px;
+    height: 170px;
+    transform: rotateX(68deg);
+    animation: contactOrbitA 12s linear infinite;
+}
+
+.orbit-b {
+    width: 330px;
+    height: 330px;
+    border-color: rgba(255,255,255,.06);
+    transform: rotateY(65deg);
+    animation: contactOrbitB 14s linear infinite reverse;
+}
+
+.orbit-c {
+    width: 250px;
+    height: 250px;
+    border-style: dashed;
+    transform: rotateX(62deg);
+    animation: contactOrbitC 10s linear infinite;
+}
+
+@keyframes contactOrbitA {
+    from { transform: rotateX(68deg) rotateZ(0); }
+    to { transform: rotateX(68deg) rotateZ(360deg); }
+}
+
+@keyframes contactOrbitB {
+    from { transform: rotateY(65deg) rotateZ(360deg); }
+    to { transform: rotateY(65deg) rotateZ(0); }
+}
+
+@keyframes contactOrbitC {
+    from { transform: rotateX(62deg) rotateZ(0); }
+    to { transform: rotateX(62deg) rotateZ(360deg); }
+}
+
+.contact-center-card {
+    position: relative;
+    z-index: 5;
+    width: 290px;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    border: 1px solid rgba(185,160,106,.28);
+    background: radial-gradient(circle at 50% 30%, rgba(185,160,106,.07), rgba(8,8,8,.95) 65%);
+    box-shadow: 0 35px 70px rgba(0,0,0,.45), inset 0 0 55px rgba(185,160,106,.035);
+    transform-style: preserve-3d;
+    animation: contactCardFloat 5s ease-in-out infinite;
+}
+
+@keyframes contactCardFloat {
+    0%,100% { transform: translateY(0) rotateY(0deg); }
+    50% { transform: translateY(-10px) rotateY(2deg); }
+}
+
+.contact-center-card::before {
+    content: "";
+    position: absolute;
+    top: -30%;
+    left: -65%;
+    width: 90px;
+    height: 165%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.10), transparent);
+    transform: rotate(20deg);
+    filter: blur(9px);
+    animation: contactCardShine 6s 1s ease-in-out infinite;
+}
+
+@keyframes contactCardShine {
+    0%,45% { left: -65%; }
+    75%,100% { left: 145%; }
+}
+
+.contact-center-top {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    color: #777168;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.contact-center-logo {
+    width: 84px;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold-light);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    box-shadow: 0 0 35px rgba(185,160,106,.08);
+}
+
+.contact-center-card p {
+    margin-top: 19px;
+    text-align: center;
+    color: #d9d2c7;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.contact-center-card p span {
+    display: block;
+    margin-top: 6px;
+    color: #666057;
+    font-size: 7px;
+    letter-spacing: 2.5px;
+}
+
+.contact-center-line {
+    width: 80px;
+    height: 1px;
+    margin: 18px 0 18px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    animation: contactLinePulse 3s ease-in-out infinite;
+}
+
+@keyframes contactLinePulse {
+    0%,100% { transform: scaleX(.65); opacity: .45; }
+    50% { transform: scaleX(1); opacity: 1; }
+}
+
+.contact-secondary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border: 1px solid rgba(185,160,106,.35);
+    color: var(--gold-light);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    transition: .3s ease;
+}
+
+.contact-secondary-button span {
+    font-size: 15px;
+}
+
+.contact-secondary-button:hover {
+    color: #080706;
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+/* =========================================================
+   MOBILE NAV + CONTACT
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .premium-navbar {
+        height: 76px;
+        padding: 0 4%;
+    }
+
+    .nav-shell {
+        min-height: 58px;
+        padding: 8px 9px 8px 15px;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px;
+        border: 1px solid rgba(255,255,255,.09);
+        background: rgba(8,8,8,.96);
+        backdrop-filter: blur(20px);
+    }
+
+    .nav-links.open {
+        display: flex;
+        animation: mobileNavIn .35s ease both;
+    }
+
+    @keyframes mobileNavIn {
+        from { opacity: 0; transform: translateY(-8px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-link {
+        width: 100%;
+        text-align: center;
+        padding: 13px;
+    }
+
+    .account-area {
+        margin-left: auto;
+    }
+
+    .welcome,
+    .premium-navbar .logout {
+        display: none;
+    }
+
+    .booking-nav-button {
+        padding: 9px 11px;
+        font-size: 9px;
+    }
+
+    .mobile-button {
+        display: flex;
+    }
+
+    .contact-frame {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .contact-right {
+        min-height: 430px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .premium-navbar {
+        padding: 0 3%;
+    }
+
+    .nav-logo {
+        font-size: 18px;
+        letter-spacing: 3px;
+    }
+
+    .booking-nav-button {
+        font-size: 8px;
+        padding: 8px 9px;
+    }
+
+    .premium-contact {
+        padding: 80px 5%;
+    }
+
+    .contact-frame {
+        padding: 28px 20px;
+        gap: 35px;
+    }
+
+    .contact-title {
+        font-size: 52px;
+        letter-spacing: -4px;
+    }
+
+    .contact-copy {
+        font-size: 12px;
+    }
+
+    .contact-right {
+        min-height: 380px;
+    }
+
+    .contact-center-card {
+        width: 230px;
+        min-height: 290px;
+    }
+
+    .orbit-a {
+        width: 300px;
+        height: 135px;
+    }
+
+    .orbit-b {
+        width: 260px;
+        height: 260px;
+    }
+
+    .orbit-c {
+        width: 205px;
+        height: 205px;
+    }
+
+    .contact-point strong {
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================================
+   FINAL LUXURY NAV + CONTACT POLISH
+========================================================= */
+.premium-navbar { top:14px; height:84px; padding:0 3.2%; }
+.nav-shell { min-height:66px; padding:10px 14px 10px 22px; border-radius:18px; border-color:rgba(216,192,138,.16); background:linear-gradient(135deg,rgba(18,18,17,.86),rgba(8,8,8,.78)); box-shadow:0 20px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.045); }
+.nav-logo { font-size:24px; letter-spacing:4.5px; text-shadow:0 0 22px rgba(216,192,138,.12); }
+.nav-links { gap:2px; padding:5px; border-radius:12px; }
+.nav-link { padding:12px 16px; border-radius:9px; font-size:13px!important; }
+.nav-link:hover,.nav-link.active { background:linear-gradient(135deg,rgba(185,160,106,.13),rgba(185,160,106,.045)); border-color:rgba(185,160,106,.25); }
+.account-area { gap:9px; }
+.welcome { padding:10px 13px; border-left:1px solid rgba(255,255,255,.08); border-right:1px solid rgba(255,255,255,.04); color:#c0b9af; font-size:11px; }
+.booking-nav-button { padding:11px 15px; border-radius:10px; box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 8px 22px rgba(185,160,106,.05); }
+.premium-navbar .logout { padding:10px 13px; border-radius:9px; }
+.premium-contact { min-height:790px; padding:125px 5%; }
+.contact-frame { border-radius:24px; padding:54px; grid-template-columns:1fr .9fr; gap:80px; border-color:rgba(216,192,138,.14); background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(10,10,10,.72)); box-shadow:0 45px 120px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.045); }
+.contact-frame::after { inset:12px; border-radius:17px; border-color:rgba(185,160,106,.11); }
+.contact-title { text-shadow:0 0 30px rgba(185,160,106,.05); }
+.contact-copy { font-size:14px; max-width:620px; }
+.contact-point { border-radius:12px; padding:15px; background:linear-gradient(135deg,rgba(255,255,255,.025),rgba(255,255,255,.01)); }
+.contact-point-icon { width:38px;height:38px;border-radius:10px; }
+.contact-right { min-height:520px; }
+.contact-center-card { width:315px; min-height:375px; border-radius:22px; box-shadow:0 45px 100px rgba(0,0,0,.58),inset 0 0 70px rgba(185,160,106,.04); }
+.contact-center-logo { width:94px;height:94px; box-shadow:0 0 45px rgba(185,160,106,.12); }
+.contact-center-card p { font-size:13px; }
+.contact-secondary-button { border-radius:10px; }
+@media(max-width:1100px){.premium-navbar{top:10px;padding:0 2.5%;}.nav-shell{border-radius:16px;}.contact-frame{grid-template-columns:1fr;gap:40px;padding:36px;}.contact-right{min-height:440px;}}
+@media(max-width:650px){.premium-navbar{top:8px;height:70px;padding:0 4%;}.nav-shell{min-height:56px;padding:7px 9px 7px 15px;border-radius:15px;}.nav-logo{font-size:19px;}.premium-contact{padding:90px 5%;}.contact-frame{padding:27px 20px;border-radius:18px;}.contact-title{font-size:52px;}.contact-copy{font-size:12px;}.contact-right{min-height:370px;}.contact-center-card{width:235px;min-height:295px;border-radius:18px;}.contact-center-logo{width:70px;height:70px;font-size:18px;}.contact-orbit.orbit-a{width:290px;height:130px}.contact-orbit.orbit-b{width:250px;height:250px}.contact-orbit.orbit-c{width:190px;height:190px}}
+
+
+.contact-particle{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold-light);box-shadow:0 0 18px rgba(216,192,138,.55);z-index:4;animation:contactParticle 4s ease-in-out infinite}.cp1{top:12%;left:19%}.cp2{top:76%;left:17%;animation-delay:.9s}.cp3{top:20%;right:15%;animation-delay:1.7s}.cp4{bottom:10%;right:25%;animation-delay:2.6s}@keyframes contactParticle{0%,100%{transform:translateY(0) scale(.8);opacity:.3}50%{transform:translateY(-18px) scale(1.3);opacity:1}}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =======================================================
+     LOADER
+======================================================= -->
+
+<div
+    class="page-loader"
+    id="pageLoader"
+>
+
+    <div class="loader-name">
+        DRIVE<span>LUX</span>
+    </div>
+
+    <div class="loader-bar">
+        <span></span>
+    </div>
+
+</div>
+
+
+<!-- =======================================================
+     BACKGROUND
+======================================================= -->
+
+<div class="site-background">
+
+    <div class="ambient-glow"></div>
+
+</div>
+
+
+<!-- =======================================================
+     NAVIGATION
+======================================================= -->
+
+<header
+    class="navbar premium-navbar"
+    id="navbar"
+>
+
+    <div class="nav-shell">
+
+        <a
+            href="#home"
+            class="logo nav-logo"
+        >
+            DRIVE<span>LUX</span>
+        </a>
+
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="#home" class="nav-link active">
+                Home
+            </a>
+
+            <a href="#cars" class="nav-link">
+                Cars
+            </a>
+
+            <a href="#about" class="nav-link">
+                About
+            </a>
+
+            <a href="#contact" class="nav-link">
+                Contact
+            </a>
+
+        </nav>
+
+
+        <div class="account-area">
+
+            <span
+                class="welcome"
+                id="welcome"
+            >
+                Welcome
+            </span>
+
+            <a
+                href="booking-history.html"
+                class="booking-nav-button"
+            >
+                <span class="booking-nav-dot"></span>
+                My Bookings
+            </a>
+
+            <button
+                type="button"
+                class="logout"
+                id="logout"
+            >
+                Logout
+            </button>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="mobile-button"
+            id="mobileButton"
+            aria-label="Open navigation"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =======================================================
+     HERO
+======================================================= -->
+
+<section
+    class="hero"
+    id="home"
+>
+
+    <div
+        class="hero-image"
+        id="heroImage"
+    >
+
+        <img
+            src="./images/cars/bmw-m4-1.jpg"
+            alt="Premium BMW"
+        >
+
+    </div>
+
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-light"></div>
+
+
+    <div class="hero-content">
+
+        <p class="hero-small">
+            PREMIUM CAR RENTAL
+        </p>
+
+
+        <h1 class="hero-title">
+
+            DRIVE
+
+            <span>
+                DIFFERENT.
+            </span>
+
+        </h1>
+
+
+        <p class="hero-text">
+
+            Discover premium vehicles,
+            effortless booking and
+            an experience designed
+            around your journey.
+
+        </p>
+
+
+        <a
+            href="#cars"
+            class="hero-button"
+        >
+
+            EXPLORE CARS
+
+            <span>
+                →
+            </span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =======================================================
+     CARS
+======================================================= -->
+
+<section
+    class="cars-section"
+    id="cars"
+>
+
+    <div class="section-top">
+
+        <div>
+
+            <p class="section-label">
+                THE COLLECTION
+            </p>
+
+            <h2 class="section-title">
+
+                CHOOSE YOUR
+
+                <span>
+                    DRIVE.
+                </span>
+
+            </h2>
+
+        </div>
+
+
+        <p class="section-description">
+
+            Browse our premium collection
+            and find the vehicle that matches
+            your journey.
+
+        </p>
+
+    </div>
+
+
+    <div class="toolbar">
+
+        <div class="filters">
+
+            <button
+                class="filter active"
+                data-filter="all"
+            >
+                ALL
+            </button>
+
+            <button
+                class="filter"
+                data-filter="luxury"
+            >
+                LUXURY
+            </button>
+
+            <button
+                class="filter"
+                data-filter="sport"
+            >
+                SPORT
+            </button>
+
+            <button
+                class="filter"
+                data-filter="suv"
+            >
+                SUV
+            </button>
+
+            <button
+                class="filter"
+                data-filter="electric"
+            >
+                ELECTRIC
+            </button>
+
+        </div>
+
+
+        <input
+            id="search"
+            class="search"
+            type="search"
+            placeholder="Search car or model..."
+            autocomplete="off"
+        >
+
+    </div>
+
+
+    <div
+        class="car-grid"
+        id="carGrid"
+    ></div>
+
+
+    <div
+        class="no-results"
+        id="noResults"
+    >
+        No cars match your search.
+    </div>
+
+</section>
+
+
+<!-- =======================================================
+     PREMIUM 3D ABOUT
+======================================================= -->
+
+<section
+    class="about-section"
+    id="about"
+>
+
+    <div class="about-light"></div>
+
+    <div class="about-light about-light-two"></div>
+
+
+    <div class="about-particles">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+
+    <div class="about-container">
+
+
+        <!-- 3D VISUAL -->
+
+        <div
+            class="about-visual"
+            id="aboutVisual"
+        >
+
+            <div class="about-orbit orbit-one">
+                <span class="orbit-dot dot-one"></span>
+            </div>
+
+            <div class="about-orbit orbit-two">
+                <span class="orbit-dot dot-two"></span>
+            </div>
+
+            <div class="about-orbit orbit-three">
+                <span class="orbit-dot dot-three"></span>
+            </div>
+
+
+            <div class="inner-ring"></div>
+
+            <div class="about-glow"></div>
+
+
+            <div class="about-core">
+
+                <div class="core-shine"></div>
+
+                <div class="about-emblem">
+                    DL
+                </div>
+
+                <div class="about-core-title">
+                    DRIVE<span>LUX</span>
+                </div>
+
+                <div class="about-core-subtitle">
+                    PREMIUM MOBILITY
+                </div>
+
+                <div class="core-line"></div>
+
+            </div>
+
+
+            <div class="floating-card floating-card-one">
+
+                <span>01</span>
+
+                <strong>
+                    PREMIUM
+                </strong>
+
+                <small>
+                    VEHICLES
+                </small>
+
+            </div>
+
+
+            <div class="floating-card floating-card-two">
+
+                <span>02</span>
+
+                <strong>
+                    SMART
+                </strong>
+
+                <small>
+                    BOOKING
+                </small>
+
+            </div>
+
+
+            <div class="floating-card floating-card-three">
+
+                <span>03</span>
+
+                <strong>
+                    PREMIUM
+                </strong>
+
+                <small>
+                    EXPERIENCE
+                </small>
+
+            </div>
+
+
+            <div class="floating-number number-one">
+                01
+            </div>
+
+            <div class="floating-number number-two">
+                02
+            </div>
+
+            <div class="floating-number number-three">
+                03
+            </div>
+
+        </div>
+
+
+        <!-- CONTENT -->
+
+        <div class="about-content">
+
+            <p class="about-label">
+                ABOUT DRIVELUX
+            </p>
+
+
+            <h2 class="about-title">
+
+                MORE THAN
+
+                <span>
+                    A CAR.
+                </span>
+
+            </h2>
+
+
+            <p class="about-description">
+
+                DriveLux is designed to turn premium
+                vehicle rental into a simple, elegant
+                and enjoyable experience. Discover
+                carefully selected vehicles, explore
+                detailed information and reserve your
+                next journey through one seamless
+                digital experience.
+
+            </p>
+
+
+            <div class="experience-panel">
+
+                <div class="experience-top">
+
+                    <span>
+                        THE DRIVELUX EXPERIENCE
+                    </span>
+
+                    <span>
+                        2026
+                    </span>
+
+                </div>
+
+
+                <div class="experience-line"></div>
+
+
+                <p>
+
+                    Explore a carefully selected
+                    collection of luxury, sports,
+                    SUV and electric vehicles,
+                    presented through a modern
+                    rental experience.
+
+                </p>
+
+            </div>
+
+
+            <div class="about-stats">
+
+                <div class="about-stat">
+
+                    <strong
+                        class="counter"
+                        data-count="12"
+                    >
+                        0
+                    </strong>
+
+                    <span>
+                        PREMIUM CARS
+                    </span>
+
+                </div>
+
+
+                <div class="about-stat">
+
+                    <strong
+                        class="counter"
+                        data-count="5"
+                    >
+                        0
+                    </strong>
+
+                    <span>
+                        CATEGORIES
+                    </span>
+
+                </div>
+
+
+                <div class="about-stat">
+
+                    <strong
+                        class="counter"
+                        data-count="24"
+                    >
+                        0
+                    </strong>
+
+                    <span>
+                        /7 SERVICE
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="about-features">
+
+
+                <div class="about-feature">
+
+                    <div class="feature-icon">
+                        01
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Premium Selection
+                        </h3>
+
+                        <p>
+                            Carefully selected vehicles
+                            for luxury, performance
+                            and comfort.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="about-feature">
+
+                    <div class="feature-icon">
+                        02
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Simple Booking
+                        </h3>
+
+                        <p>
+                            Choose your car, dates,
+                            locations and payment
+                            preference.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="about-feature">
+
+                    <div class="feature-icon">
+                        03
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Built Around You
+                        </h3>
+
+                        <p>
+                            A responsive experience
+                            designed for desktop,
+                            tablet and mobile.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="how-title">
+                HOW IT WORKS
+            </div>
+
+
+            <div class="process-track">
+
+
+                <div class="process-step">
+
+                    <div class="process-number">
+                        01
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Explore
+                        </h4>
+
+                        <p>
+                            Discover your vehicle.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="process-connector"></div>
+
+
+                <div class="process-step">
+
+                    <div class="process-number">
+                        02
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Reserve
+                        </h4>
+
+                        <p>
+                            Choose dates and location.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="process-connector"></div>
+
+
+                <div class="process-step">
+
+                    <div class="process-number">
+                        03
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Drive
+                        </h4>
+
+                        <p>
+                            Enjoy your journey.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =======================================================
+     CTA / CONTACT
+======================================================= -->
+
+<section
+    class="cta premium-contact"
+    id="contact"
+>
+
+    <div class="cta-light"></div>
+    <div class="contact-grid-glow"></div>
+
+    <div class="contact-frame">
+
+        <div class="contact-left">
+
+            <p class="contact-kicker">
+                GET IN TOUCH / DRIVELUX
+            </p>
+
+            <h2 class="contact-title">
+                YOUR NEXT
+                <span>JOURNEY.</span>
+            </h2>
+
+            <p class="contact-copy">
+                Questions about a vehicle, collection location or your reservation?
+                Our premium rental experience is designed to keep everything clear,
+                simple and convenient.
+            </p>
+
+            <div class="contact-points">
+
+                <div class="contact-point">
+                    <div class="contact-point-icon">01</div>
+                    <div>
+                        <span>BOOKING SUPPORT</span>
+                        <strong>My Bookings & Reservations</strong>
+                    </div>
+                </div>
+
+                <div class="contact-point">
+                    <div class="contact-point-icon">02</div>
+                    <div>
+                        <span>COLLECTION</span>
+                        <strong>Al Ain · Abu Dhabi · Dubai</strong>
+                    </div>
+                </div>
+
+                <div class="contact-point">
+                    <div class="contact-point-icon">03</div>
+                    <div>
+                        <span>EXPERIENCE</span>
+                        <strong>Premium vehicles, simple booking</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="contact-right">
+
+            <div class="contact-orbit orbit-a"></div>
+            <div class="contact-orbit orbit-b"></div>
+            <div class="contact-orbit orbit-c"></div>
+
+            <div class="contact-particle cp1"></div><div class="contact-particle cp2"></div><div class="contact-particle cp3"></div><div class="contact-particle cp4"></div>
+
+            <div class="contact-center-card">
+
+                <div class="contact-center-top">
+                    <span>DRIVELUX</span>
+                    <span>2026</span>
+                </div>
+
+                <div class="contact-center-logo">
+                    DL
+                </div>
+
+                <p>
+                    PREMIUM
+                    <span>MOBILITY</span>
+                </p>
+
+                <div class="contact-center-line"></div>
+
+                <a
+                    href="booking-history.html"
+                    class="contact-secondary-button"
+                >
+                    VIEW MY BOOKINGS
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =======================================================
+     FOOTER
+======================================================= -->
+
+<footer>
+
+    <div class="logo">
+        DRIVE<span>LUX</span>
+    </div>
+
+
+    <div>
+        Premium Car Rental Management System
+    </div>
+
+
+    <div>
+        © 2026 DriveLux
+    </div>
+
+</footer>
+
+
+<script>
+
+"use strict";
+
+
+/* =========================================================
+   LOADER
+========================================================= */
+
+const pageLoader =
+    document.getElementById(
+        "pageLoader"
+    );
+
+window.addEventListener(
+    "load",
+    () => {
+
+        setTimeout(
+            () => {
+
+                pageLoader.classList.add(
+                    "hide"
+                );
+
+            },
+            700
+        );
+
+    }
+);
+
+
+/* =========================================================
+   AUTH
+========================================================= */
+
+if (
+    localStorage.getItem(
+        "driveluxLoggedIn"
+    ) !== "true"
+) {
+
+    window.location.href =
+        "login.html";
+
+}
+
+
+/* =========================================================
+   USER
+========================================================= */
+
+const welcome =
+    document.getElementById(
+        "welcome"
+    );
+
+
+const currentUser =
+    localStorage.getItem(
+        "driveluxCurrentUser"
+    );
+
+
+if (currentUser) {
+
+    try {
+
+        const user =
+            JSON.parse(
+                currentUser
+            );
+
+
+        if (
+            user &&
+            user.name
+        ) {
+
+            welcome.textContent =
+                `Hello, ${user.name}`;
+
+        }
+
+    }
+
+    catch {
+
+        welcome.textContent =
+            "Welcome";
+
+    }
+
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+document
+    .getElementById("logout")
+    .addEventListener(
+        "click",
+        () => {
+
+            localStorage.removeItem(
+                "driveluxLoggedIn"
+            );
+
+            localStorage.removeItem(
+                "driveluxCurrentUser"
+            );
+
+            localStorage.removeItem(
+                "driveluxRemember"
+            );
+
+            window.location.href =
+                "login.html";
+
+        }
+    );
+
+
+/* =========================================================
+   NAVBAR SCROLL
+========================================================= */
+
+const navbar =
+    document.getElementById(
+        "navbar"
+    );
+
+
+window.addEventListener(
+    "scroll",
+    () => {
+
+        if (
+            window.scrollY > 40
+        ) {
+
+            navbar.classList.add(
+                "scrolled"
+            );
+
+        }
+
+        else {
+
+            navbar.classList.remove(
+                "scrolled"
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   12 CARS
+========================================================= */
+
+const cars = [
+
+    {
+        id: "bmw-m4",
+        brand: "BMW",
+        name: "M4 Competition",
+        category: "sport",
+        label: "SPORT",
+        price: 450,
+        seats: 4,
+        fuel: "Petrol",
+        transmission: "Automatic",
+        image:
+            "./images/cars/bmw-m4-1.jpg"
+    },
+
+    {
+        id: "mercedes-amg-gt",
+        brand: "MERCEDES-BENZ",
+        name: "AMG GT",
+        category: "luxury",
+        label: "LUXURY",
+        price: 550,
+        seats: 2,
+        fuel: "Petrol",
+        transmission: "Automatic",
+        image:
+            "./images/cars/mercedes-amg-gt-1.jpg"
+    },
+
+    {
+        id: "porsche-911",
+        brand: "PORSCHE",
+        name: "911 Carrera",
+        category: "sport",
+        label: "SPORT",
+        price: 700,
+        seats: 2,
+        fuel: "Petrol",
+        transmission: "Automatic",
+        image:
+            "./images/cars/porsche9111-1.jpg"
+    },
+
+    {
+        id: "range-rover",
+        brand: "RANGE ROVER",
+        name: "Sport",
+        category: "suv",
+        label: "SUV",
+        price: 550,
+        seats: 5,
+        fuel: "Petrol",
+        transmission: "Automatic",
+        image:
+            "./images/cars/range-rover-sport-1.jpg"
+    },
+
+    {
+        id: "tesla-model-s",
+        brand: "TESLA",
+        name: "Model S",
+        category: "electric",
+        label: "ELECTRIC",
+        price: 420,
+        seats: 5,
+        fuel: "Electric",
+        transmission: "Automatic",
+        image:
+            "./images/cars/tesla-model-s-1.jpg"
+    },
+
+    {
+        id: "bmw-7-series",
+        brand: "BMW",
+        name: "7 Series",
+        category: "luxury",
+        label: "LUXURY",
+        price: 650,
+        seats: 5,
+        fuel: "Petrol",
+        transmission: "Automatic",
+        image:
+            "./images/cars/bmw-7-series-1.jpg"
+    },
+
+    {
+        id: "audi-r8",
+        brand: "AUDI",
+        name: "R8 V10",
+        category: "sport",
+        label: "SPORT",
+        price: 750,
+        seats: 2,
+        fuel: "Petrol",
+        transmission: "Automatic",
+        image:
+            "./images/cars/audi-r8-1.jpg"
+    },
+
+    {
+        id: "mercedes-gle",
+        brand: "MERCEDES-BENZ",
+        name: "GLE 53",
+        category: "suv",
+        label: "SUV",
+        price: 480,
+        seats: 5,
+        fuel: "Petrol",
+        transmission: "Automatic",
+        image:
+            "./images/cars/mercedes-gle-53-1.jpg"
+    },
+
+    {
+        id: "porsche-cayenne",
+        brand: "PORSCHE",
+        name: "Cayenne",
+        category: "suv",
+        label: "SUV",
+        price: 520,
+        seats: 5,
+        fuel: "Petrol",
+        transmission: "Automatic",
+        image:
+            "./images/cars/porsche-cayenne-1.jpg"
+    },
+
+    {
+        id: "mercedes-eqs",
+        brand: "MERCEDES-BENZ",
+        name: "EQS",
+        category: "electric",
+        label: "ELECTRIC",
+        price: 600,
+        seats: 5,
+        fuel: "Electric",
+        transmission: "Automatic",
+        image:
+            "./images/cars/mercedes-eqs-1.jpg"
+    },
+
+    {
+        id: "audi-q8",
+        brand: "AUDI",
+        name: "Q8",
+        category: "luxury",
+        label: "LUXURY",
+        price: 500,
+        seats: 5,
+        fuel: "Petrol",
+        transmission: "Automatic",
+        image:
+            "./images/cars/audi-q8-1.jpg"
+    },
+
+    {
+        id: "bmw-x5",
+        brand: "BMW",
+        name: "X5",
+        category: "suv",
+        label: "SUV",
+        price: 490,
+        seats: 5,
+        fuel: "Petrol",
+        transmission: "Automatic",
+        image:
+            "./images/cars/bmw-x5-1.jpg"
+    }
+
+];
+
+
+/* =========================================================
+   CREATE CAR CARD
+========================================================= */
+
+const carGrid =
+    document.getElementById(
+        "carGrid"
+    );
+
+
+function createCarCard(
+    car,
+    index
+) {
+
+    const card =
+        document.createElement(
+            "article"
+        );
+
+
+    card.className =
+        "car-card";
+
+
+    card.dataset.category =
+        car.category;
+
+
+    card.dataset.name =
+        `${car.brand} ${car.name}`;
+
+
+    card.style.animationDelay =
+        `${Math.min(index * 70,700)}ms`;
+
+
+    card.innerHTML = `
+
+        <div class="car-image">
+
+            <img
+                src="${car.image}"
+                alt="${car.brand} ${car.name}"
+                loading="lazy"
+            >
+
+            <div class="image-overlay"></div>
+
+            <span class="tag">
+                ${car.label}
+            </span>
+
+            <span class="number">
+                ${String(index + 1).padStart(2,"0")}
+            </span>
+
+            <div class="available">
+
+                <span class="available-dot"></span>
+
+                Available
+
+            </div>
+
+        </div>
+
+
+        <div class="car-info">
+
+            <p class="brand">
+                ${car.brand}
+            </p>
+
+
+            <h3>
+                ${car.name}
+            </h3>
+
+
+            <div class="specs">
+
+                <span class="spec">
+                    ${car.seats} Seats
+                </span>
+
+                <span class="spec">
+                    ${car.fuel}
+                </span>
+
+                <span class="spec">
+                    ${car.transmission}
+                </span>
+
+            </div>
+
+
+            <div class="car-bottom">
+
+                <div class="price">
+
+                    AED ${car.price}
+
+                    <span>
+                        / day
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="./car-details.html?car=${encodeURIComponent(car.id)}"
+                    class="details"
+                >
+
+                    Details
+
+                    <span>
+                        →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    const detailsLink =
+        card.querySelector(
+            ".details"
+        );
+
+    if (detailsLink) {
+
+        detailsLink.addEventListener(
+            "click",
+            event => {
+
+                event.preventDefault();
+
+                window.location.href =
+                    `./car-details.html?car=${encodeURIComponent(car.id)}`;
+
+            }
+        );
+
+    }
+
+
+    const image =
+        card.querySelector(
+            "img"
+        );
+
+
+    image.addEventListener(
+        "error",
+        () => {
+
+            image.src =
+                "./images/cars/bmw-m4-1.jpg";
+
+        }
+    );
+
+
+    /* 3D CARD */
+
+    card.addEventListener(
+        "pointermove",
+        event => {
+
+            if (
+                window.innerWidth < 1000
+            ) {
+                return;
+            }
+
+
+            const rect =
+                card.getBoundingClientRect();
+
+
+            const x =
+                event.clientX -
+                rect.left;
+
+
+            const y =
+                event.clientY -
+                rect.top;
+
+
+            const centerX =
+                rect.width / 2;
+
+
+            const centerY =
+                rect.height / 2;
+
+
+            const rotateX =
+                (y - centerY) / 90;
+
+
+            const rotateY =
+                (centerX - x) / 90;
+
+
+            card.style.transform = `
+
+                perspective(1200px)
+
+                rotateX(${rotateX}deg)
+
+                rotateY(${rotateY}deg)
+
+                translateY(-8px)
+
+            `;
+
+        }
+    );
+
+
+    card.addEventListener(
+        "pointerleave",
+        () => {
+
+            card.style.transform =
+                "";
+
+        }
+    );
+
+
+    return card;
+
+}
+
+
+cars.forEach(
+    (car,index) => {
+
+        carGrid.appendChild(
+            createCarCard(
+                car,
+                index
+            )
+        );
+
+    }
+);
+
+
+/* =========================================================
+   SEARCH + FILTER
+========================================================= */
+
+const filters =
+    document.querySelectorAll(
+        ".filter"
+    );
+
+
+const search =
+    document.getElementById(
+        "search"
+    );
+
+
+const noResults =
+    document.getElementById(
+        "noResults"
+    );
+
+
+let activeFilter =
+    "all";
+
+
+function updateCars() {
+
+    const query =
+        search.value
+            .trim()
+            .toLowerCase();
+
+
+    const cards =
+        document.querySelectorAll(
+            ".car-card"
+        );
+
+
+    let visible =
+        0;
+
+
+    cards.forEach(
+        card => {
+
+            const category =
+                card.dataset.category;
+
+
+            const name =
+                card.dataset.name
+                    .toLowerCase();
+
+
+            const filterMatch =
+                activeFilter === "all" ||
+                category === activeFilter;
+
+
+            const searchMatch =
+                name.includes(query);
+
+
+            if (
+                filterMatch &&
+                searchMatch
+            ) {
+
+                card.classList.remove(
+                    "hidden"
+                );
+
+                visible++;
+
+            }
+
+            else {
+
+                card.classList.add(
+                    "hidden"
+                );
+
+            }
+
+        }
+    );
+
+
+    noResults.classList.toggle(
+        "show",
+        visible === 0
+    );
+
+}
+
+
+filters.forEach(
+    filter => {
+
+        filter.addEventListener(
+            "click",
+            () => {
+
+                filters.forEach(
+                    item => {
+
+                        item.classList.remove(
+                            "active"
+                        );
+
+                    }
+                );
+
+
+                filter.classList.add(
+                    "active"
+                );
+
+
+                activeFilter =
+                    filter.dataset.filter;
+
+
+                updateCars();
+
+            }
+        );
+
+    }
+);
+
+
+search.addEventListener(
+    "input",
+    updateCars
+);
+
+
+/* =========================================================
+   HERO 3D PARALLAX
+========================================================= */
+
+const hero =
+    document.querySelector(
+        ".hero"
+    );
+
+
+const heroImage =
+    document.getElementById(
+        "heroImage"
+    );
+
+
+hero.addEventListener(
+    "pointermove",
+    event => {
+
+        if (
+            window.innerWidth < 900
+        ) {
+            return;
+        }
+
+
+        const rect =
+            hero.getBoundingClientRect();
+
+
+        const x =
+            (
+                event.clientX -
+                rect.left
+            ) /
+            rect.width -
+            .5;
+
+
+        const y =
+            (
+                event.clientY -
+                rect.top
+            ) /
+            rect.height -
+            .5;
+
+
+        heroImage.style.transform =
+            `
+            translate(
+                ${x * -10}px,
+                ${y * -6}px
+            )
+            `;
+
+    }
+);
+
+
+hero.addEventListener(
+    "pointerleave",
+    () => {
+
+        heroImage.style.transform =
+            "";
+
+    }
+);
+
+
+/* =========================================================
+   ADVANCED 3D ABOUT
+========================================================= */
+
+const aboutVisual =
+    document.getElementById(
+        "aboutVisual"
+    );
+
+
+if (aboutVisual) {
+
+    aboutVisual.addEventListener(
+        "pointermove",
+        event => {
+
+            if (
+                window.innerWidth < 850
+            ) {
+                return;
+            }
+
+
+            const rect =
+                aboutVisual.getBoundingClientRect();
+
+
+            const x =
+                (
+                    event.clientX -
+                    rect.left
+                ) /
+                rect.width -
+                .5;
+
+
+            const y =
+                (
+                    event.clientY -
+                    rect.top
+                ) /
+                rect.height -
+                .5;
+
+
+            aboutVisual.style.transform =
+                `
+                rotateX(${y * -5}deg)
+                rotateY(${x * 7}deg)
+                translateZ(15px)
+                `;
+
+
+            const cardOne =
+                aboutVisual.querySelector(
+                    ".floating-card-one"
+                );
+
+
+            const cardTwo =
+                aboutVisual.querySelector(
+                    ".floating-card-two"
+                );
+
+
+            const cardThree =
+                aboutVisual.querySelector(
+                    ".floating-card-three"
+                );
+
+
+            if (cardOne) {
+
+                cardOne.style.transform =
+                    `
+                    translate3d(
+                        ${x * -18}px,
+                        ${y * -12}px,
+                        100px
+                    )
+                    rotateY(12deg)
+                    `;
+
+            }
+
+
+            if (cardTwo) {
+
+                cardTwo.style.transform =
+                    `
+                    translate3d(
+                        ${x * 22}px,
+                        ${y * -15}px,
+                        110px
+                    )
+                    rotateY(-12deg)
+                    `;
+
+            }
+
+
+            if (cardThree) {
+
+                cardThree.style.transform =
+                    `
+                    translate3d(
+                        ${x * -13}px,
+                        ${y * 18}px,
+                        95px
+                    )
+                    rotateY(10deg)
+                    `;
+
+            }
+
+        }
+    );
+
+
+    aboutVisual.addEventListener(
+        "pointerleave",
+        () => {
+
+            aboutVisual.style.transform =
+                "";
+
+
+            aboutVisual
+                .querySelectorAll(
+                    ".floating-card"
+                )
+                .forEach(
+                    card => {
+
+                        card.style.transform =
+                            "";
+
+                    }
+                );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   ABOUT SCROLL ANIMATION
+========================================================= */
+
+const aboutSection =
+    document.getElementById(
+        "about"
+    );
+
+
+const aboutCounters =
+    document.querySelectorAll(
+        ".about-section .counter"
+    );
+
+
+const aboutFeatures =
+    document.querySelectorAll(
+        ".about-section .about-feature"
+    );
+
+
+let aboutStarted =
+    false;
+
+
+function animateAboutCounter(
+    element
+) {
+
+    const target =
+        Number(
+            element.dataset.count
+        );
+
+
+    const duration =
+        1400;
+
+
+    const startTime =
+        performance.now();
+
+
+    function update(
+        currentTime
+    ) {
+
+        const progress =
+            Math.min(
+                (
+                    currentTime -
+                    startTime
+                ) /
+                duration,
+                1
+            );
+
+
+        const eased =
+            1 -
+            Math.pow(
+                1 - progress,
+                3
+            );
+
+
+        element.textContent =
+            Math.floor(
+                target *
+                eased
+            );
+
+
+        if (
+            progress < 1
+        ) {
+
+            requestAnimationFrame(
+                update
+            );
+
+        }
+
+        else {
+
+            element.textContent =
+                target;
+
+        }
+
+    }
+
+
+    requestAnimationFrame(
+        update
+    );
+
+}
+
+
+if (
+    aboutSection
+) {
+
+    const observer =
+        new IntersectionObserver(
+            entries => {
+
+                entries.forEach(
+                    entry => {
+
+                        if (
+                            entry.isIntersecting &&
+                            !aboutStarted
+                        ) {
+
+                            aboutStarted =
+                                true;
+
+
+                            aboutCounters.forEach(
+                                counter => {
+
+                                    animateAboutCounter(
+                                        counter
+                                    );
+
+                                }
+                            );
+
+
+                            aboutFeatures.forEach(
+                                (feature,index) => {
+
+                                    setTimeout(
+                                        () => {
+
+                                            feature.classList.add(
+                                                "in-view"
+                                            );
+
+                                        },
+                                        index * 140
+                                    );
+
+                                }
+
+                            );
+
+                        }
+
+                    }
+                );
+
+            },
+            {
+                threshold:
+                    .25
+            }
+        );
+
+
+    observer.observe(
+        aboutSection
+    );
+
+}
+
+
+
+/* =========================================================
+   PREMIUM NAVIGATION INTERACTIONS
+========================================================= */
+
+const mobileButton =
+    document.getElementById("mobileButton");
+
+const navLinks =
+    document.getElementById("navLinks");
+
+if (mobileButton && navLinks) {
+
+    mobileButton.addEventListener("click", () => {
+
+        const isOpen =
+            navLinks.classList.toggle("open");
+
+        mobileButton.classList.toggle("open", isOpen);
+        mobileButton.setAttribute("aria-expanded", String(isOpen));
+
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            navLinks.classList.remove("open");
+            mobileButton.classList.remove("open");
+            mobileButton.setAttribute("aria-expanded", "false");
+
+        });
+
+    });
+}
+
+
+const navSections = [
+    document.getElementById("home"),
+    document.getElementById("cars"),
+    document.getElementById("about"),
+    document.getElementById("contact")
+].filter(Boolean);
+
+const navItems =
+    document.querySelectorAll(".nav-link");
+
+const navObserver =
+    new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (!entry.isIntersecting) return;
+
+                navItems.forEach(link => {
+                    link.classList.toggle(
+                        "active",
+                        link.getAttribute("href") === `#${entry.target.id}`
+                    );
+                });
+
+            });
+
+        },
+        {
+            rootMargin: "-35% 0px -55% 0px",
+            threshold: 0
+        }
+    );
+
+navSections.forEach(section => {
+    navObserver.observe(section);
+});
+
+</script>
+
+</body>
+</html>

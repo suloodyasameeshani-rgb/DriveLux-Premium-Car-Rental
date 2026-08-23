@@ -1,0 +1,4836 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="DriveLux premium car booking"
+    >
+
+    <title>DriveLux | Book Your Car</title>
+
+
+    <!-- =========================================
+         FONT
+    ========================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        /* ==================================================
+           RESET
+        ================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            background:
+                #050505;
+
+            color:
+                #f1eee6;
+
+            font-family:
+                "Manrope",
+                sans-serif;
+
+            overflow-x:
+                hidden;
+        }
+
+
+        a {
+            color:
+                inherit;
+
+            text-decoration:
+                none;
+        }
+
+
+        button,
+        input,
+        select {
+            font-family:
+                inherit;
+        }
+
+
+        button {
+            cursor:
+                pointer;
+        }
+
+
+        :root {
+
+            --gold:
+                #b9a06a;
+
+            --gold-light:
+                #d8c08a;
+
+            --white:
+                #f1eee6;
+
+            --gray:
+                #9a948a;
+
+            --muted:
+                #625d55;
+
+            --line:
+                rgba(255,255,255,.09);
+
+            --success:
+                #aeca87;
+
+            --danger:
+                #d17a7a;
+
+            --panel:
+                rgba(255,255,255,.025);
+        }
+
+
+        /* ==================================================
+           BACKGROUND
+        ================================================== */
+
+        .background {
+
+            position:
+                fixed;
+
+            inset:
+                0;
+
+            z-index:
+                -10;
+
+            overflow:
+                hidden;
+
+            background:
+                #050505;
+        }
+
+
+        .glow-one {
+
+            position:
+                absolute;
+
+            width:
+                500px;
+
+            height:
+                500px;
+
+            top:
+                10%;
+
+            right:
+                -160px;
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(185,160,106,.065);
+
+            filter:
+                blur(110px);
+
+            animation:
+                glowOne
+                8s
+                ease-in-out
+                infinite;
+        }
+
+
+        .glow-two {
+
+            position:
+                absolute;
+
+            width:
+                340px;
+
+            height:
+                340px;
+
+            bottom:
+                -120px;
+
+            left:
+                -120px;
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(185,160,106,.035);
+
+            filter:
+                blur(90px);
+
+            animation:
+                glowTwo
+                7s
+                ease-in-out
+                infinite;
+        }
+
+
+        @keyframes glowOne {
+
+            0%,
+            100% {
+
+                transform:
+                    scale(.9)
+                    translate(0,0);
+
+                opacity:
+                    .55;
+            }
+
+            50% {
+
+                transform:
+                    scale(1.12)
+                    translate(-25px,-20px);
+
+                opacity:
+                    1;
+            }
+        }
+
+
+        @keyframes glowTwo {
+
+            0%,
+            100% {
+                transform:
+                    scale(.85);
+            }
+
+            50% {
+                transform:
+                    scale(1.1);
+            }
+        }
+
+
+        /* ==================================================
+           PAGE REVEAL
+        ================================================== */
+
+        .page-reveal {
+
+            position:
+                fixed;
+
+            inset:
+                0;
+
+            z-index:
+                9999;
+
+            background:
+                #050505;
+
+            pointer-events:
+                none;
+
+            animation:
+                pageReveal
+                1.1s
+                .1s
+                cubic-bezier(.76,0,.24,1)
+                forwards;
+        }
+
+
+        @keyframes pageReveal {
+
+            from {
+                transform:
+                    translateY(0);
+            }
+
+            to {
+                transform:
+                    translateY(-100%);
+            }
+        }
+
+
+        /* ==================================================
+           NAVIGATION
+        ================================================== */
+
+        .navbar {
+
+            position:
+                fixed;
+
+            top:
+                0;
+
+            left:
+                0;
+
+            width:
+                100%;
+
+            height:
+                88px;
+
+            padding:
+                0 6%;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            z-index:
+                1000;
+
+            background:
+                rgba(5,5,5,.84);
+
+            backdrop-filter:
+                blur(20px);
+
+            -webkit-backdrop-filter:
+                blur(20px);
+
+            border-bottom:
+                1px solid
+                var(--line);
+
+            box-shadow:
+                0 10px 35px
+                rgba(0,0,0,.22);
+        }
+
+
+        .logo {
+
+            font-size:
+                23px;
+
+            font-weight:
+                600;
+
+            letter-spacing:
+                4.5px;
+        }
+
+
+        .logo span {
+
+            color:
+                var(--gold-light);
+        }
+
+
+        .back-button {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                9px;
+
+            padding:
+                11px 16px;
+
+            border:
+                1px solid
+                rgba(255,255,255,.1);
+
+            background:
+                rgba(255,255,255,.025);
+
+            color:
+                #aaa49a;
+
+            font-size:
+                10px;
+
+            transition:
+                .3s ease;
+        }
+
+
+        .back-button span {
+
+            color:
+                var(--gold);
+
+            font-size:
+                15px;
+        }
+
+
+        .back-button:hover {
+
+            color:
+                white;
+
+            border-color:
+                rgba(185,160,106,.45);
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        /* ==================================================
+           PAGE
+        ================================================== */
+
+        .page {
+
+            width:
+                min(1380px,88%);
+
+            margin:
+                0 auto;
+
+            padding:
+                125px 0 90px;
+        }
+
+
+        /* ==================================================
+           HEADING
+        ================================================== */
+
+        .heading {
+
+            margin-bottom:
+                45px;
+
+            opacity:
+                0;
+
+            animation:
+                headingIn
+                .8s
+                .8s
+                cubic-bezier(.16,1,.3,1)
+                forwards;
+        }
+
+
+        @keyframes headingIn {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    translateY(25px);
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        .heading-label {
+
+            color:
+                var(--gold-light);
+
+            font-size:
+                10px;
+
+            letter-spacing:
+                4px;
+
+            margin-bottom:
+                15px;
+        }
+
+
+        .heading h1 {
+
+            font-size:
+                clamp(
+                    50px,
+                    7vw,
+                    90px
+                );
+
+            line-height:
+                .85;
+
+            letter-spacing:
+                -5px;
+
+            font-weight:
+                600;
+        }
+
+
+        .heading h1 span {
+
+            display:
+                block;
+
+            color:
+                var(--gold);
+        }
+
+
+        /* ==================================================
+           LAYOUT
+        ================================================== */
+
+        .booking-layout {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                .72fr 1.28fr;
+
+            gap:
+                45px;
+
+            align-items:
+                start;
+        }
+
+
+        /* ==================================================
+           CAR SUMMARY
+        ================================================== */
+
+        .car-summary {
+
+            position:
+                sticky;
+
+            top:
+                110px;
+
+            overflow:
+                hidden;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.045),
+                    rgba(255,255,255,.012)
+                );
+
+            border:
+                1px solid
+                rgba(255,255,255,.08);
+
+            backdrop-filter:
+                blur(18px);
+
+            -webkit-backdrop-filter:
+                blur(18px);
+
+            opacity:
+                0;
+
+            animation:
+                summaryIn
+                .9s
+                1s
+                cubic-bezier(.16,1,.3,1)
+                forwards;
+        }
+
+
+        @keyframes summaryIn {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    translateX(-30px)
+                    rotateY(5deg);
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    translateX(0)
+                    rotateY(0);
+            }
+        }
+
+
+        .summary-image {
+
+            height:
+                310px;
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
+        }
+
+
+        .summary-image img {
+
+            width:
+                100%;
+
+            height:
+                100%;
+
+            object-fit:
+                cover;
+
+            filter:
+                brightness(.75)
+                saturate(.75);
+
+            transform:
+                scale(1.05);
+
+            animation:
+                imageZoom
+                8s
+                ease-out
+                infinite alternate;
+        }
+
+
+        @keyframes imageZoom {
+
+            to {
+                transform:
+                    scale(1.11);
+            }
+        }
+
+
+        .summary-overlay {
+
+            position:
+                absolute;
+
+            inset:
+                0;
+
+            background:
+                linear-gradient(
+                    to top,
+                    rgba(0,0,0,.72),
+                    transparent 60%
+                );
+        }
+
+
+        .summary-number {
+
+            position:
+                absolute;
+
+            top:
+                18px;
+
+            right:
+                18px;
+
+            color:
+                rgba(255,255,255,.55);
+
+            font-size:
+                10px;
+
+            letter-spacing:
+                2px;
+        }
+
+
+        .summary-content {
+
+            padding:
+                25px;
+        }
+
+
+        .summary-category {
+
+            color:
+                var(--gold);
+
+            font-size:
+                9px;
+
+            letter-spacing:
+                3px;
+
+            margin-bottom:
+                9px;
+        }
+
+
+        .summary-brand {
+
+            color:
+                #625d55;
+
+            font-size:
+                9px;
+
+            letter-spacing:
+                3px;
+
+            margin-bottom:
+                6px;
+        }
+
+
+        .summary-title {
+
+            font-size:
+                31px;
+
+            font-weight:
+                500;
+        }
+
+
+        .summary-price {
+
+            margin-top:
+                22px;
+
+            padding-top:
+                18px;
+
+            border-top:
+                1px solid
+                var(--line);
+
+            font-size:
+                24px;
+        }
+
+
+        .summary-price span {
+
+            color:
+                #625d55;
+
+            font-size:
+                10px;
+        }
+
+
+        /* ==================================================
+           FORM CARD
+        ================================================== */
+
+        .form-card {
+
+            padding:
+                35px;
+
+            background:
+                rgba(255,255,255,.025);
+
+            border:
+                1px solid
+                rgba(255,255,255,.08);
+
+            backdrop-filter:
+                blur(18px);
+
+            -webkit-backdrop-filter:
+                blur(18px);
+
+            opacity:
+                0;
+
+            animation:
+                formIn
+                .9s
+                1.15s
+                cubic-bezier(.16,1,.3,1)
+                forwards;
+        }
+
+
+        @keyframes formIn {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    translateX(30px);
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    translateX(0);
+            }
+        }
+
+
+        .form-section {
+
+            margin-bottom:
+                35px;
+        }
+
+
+        .form-section:last-child {
+            margin-bottom:
+                0;
+        }
+
+
+        .form-label {
+
+            color:
+                var(--gold-light);
+
+            font-size:
+                10px;
+
+            font-weight:
+                500;
+
+            letter-spacing:
+                2px;
+
+            margin-bottom:
+                17px;
+        }
+
+
+        /* ==================================================
+           FIELDS
+        ================================================== */
+
+        .form-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(2,1fr);
+
+            gap:
+                18px;
+        }
+
+
+        .field.full {
+            grid-column:
+                1 / -1;
+        }
+
+
+        .field label {
+
+            display:
+                block;
+
+            color:
+                #8e887f;
+
+            font-size:
+                10px;
+
+            margin-bottom:
+                8px;
+        }
+
+
+        .field input,
+        .field select {
+
+            width:
+                100%;
+
+            height:
+                49px;
+
+            padding:
+                0 14px;
+
+            border:
+                1px solid
+                rgba(255,255,255,.10);
+
+            outline:
+                none;
+
+            background:
+                rgba(255,255,255,.025);
+
+            color:
+                white;
+
+            font-size:
+                11px;
+
+            transition:
+                .3s ease;
+        }
+
+
+        .field select {
+
+            color:
+                #ddd7cd;
+
+            appearance:
+                none;
+
+            -webkit-appearance:
+                none;
+
+            background-image:
+                linear-gradient(
+                    45deg,
+                    transparent 50%,
+                    #b9a06a 50%
+                ),
+                linear-gradient(
+                    135deg,
+                    #b9a06a 50%,
+                    transparent 50%
+                );
+
+            background-position:
+                calc(100% - 17px) 20px,
+                calc(100% - 12px) 20px;
+
+            background-size:
+                5px 5px,
+                5px 5px;
+
+            background-repeat:
+                no-repeat;
+        }
+
+
+        .field select option {
+
+            background:
+                #111;
+
+            color:
+                white;
+        }
+
+
+        .field input::placeholder {
+
+            color:
+                #514d47;
+        }
+
+
+        .field input:focus,
+        .field select:focus {
+
+            border-color:
+                rgba(185,160,106,.6);
+
+            background:
+                rgba(185,160,106,.025);
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 8px 25px
+                rgba(0,0,0,.15);
+        }
+
+
+        .field input[type="date"],
+        .field input[type="time"] {
+
+            color-scheme:
+                dark;
+        }
+
+
+        .field input.invalid,
+        .field select.invalid {
+
+            border-color:
+                rgba(209,122,122,.7);
+        }
+
+
+        .error {
+
+            min-height:
+                15px;
+
+            display:
+                block;
+
+            margin-top:
+                5px;
+
+            color:
+                var(--danger);
+
+            font-size:
+                8px;
+        }
+
+
+        /* ==================================================
+           DATE SUMMARY
+        ================================================== */
+
+        .date-info {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap:
+                10px;
+
+            margin-top:
+                16px;
+        }
+
+
+        .date-box {
+
+            padding:
+                16px;
+
+            background:
+                rgba(255,255,255,.025);
+
+            border:
+                1px solid
+                rgba(255,255,255,.06);
+
+            text-align:
+                center;
+
+            transition:
+                .3s ease;
+        }
+
+
+        .date-box.highlight {
+
+            border-color:
+                rgba(185,160,106,.4);
+
+            background:
+                rgba(185,160,106,.035);
+
+            transform:
+                translateY(-3px);
+        }
+
+
+        .date-box span {
+
+            display:
+                block;
+
+            color:
+                #5e5952;
+
+            font-size:
+                8px;
+
+            margin-bottom:
+                7px;
+
+            letter-spacing:
+                1px;
+        }
+
+
+        .date-box strong {
+
+            color:
+                #d8d2c8;
+
+            font-size:
+                15px;
+
+            font-weight:
+                500;
+        }
+
+
+        /* ==================================================
+           FULL PRICE CALCULATION
+        ================================================== */
+
+        .price-summary {
+
+            margin-top:
+                10px;
+
+            padding:
+                3px 20px;
+
+            background:
+                rgba(185,160,106,.025);
+
+            border:
+                1px solid
+                rgba(185,160,106,.14);
+        }
+
+
+        .summary-row {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                20px;
+
+            padding:
+                16px 0;
+
+            color:
+                #7d766e;
+
+            font-size:
+                11px;
+        }
+
+
+        .summary-row + .summary-row {
+
+            border-top:
+                1px solid
+                rgba(255,255,255,.045);
+        }
+
+
+        .summary-row strong {
+
+            color:
+                #d1cbc1;
+
+            font-size:
+                12px;
+
+            font-weight:
+                500;
+
+            text-align:
+                right;
+        }
+
+
+        .summary-row.total {
+
+            padding:
+                23px 0;
+        }
+
+
+        .summary-row.total span {
+
+            color:
+                white;
+
+            font-size:
+                16px;
+
+            font-weight:
+                500;
+        }
+
+
+        .summary-row.total strong {
+
+            color:
+                var(--gold-light);
+
+            font-size:
+                31px;
+
+            font-weight:
+                600;
+
+            text-shadow:
+                0 0 20px
+                rgba(185,160,106,.12);
+        }
+
+
+        .price-helper {
+
+            margin:
+                11px 0
+                2px;
+
+            color:
+                #5d574f;
+
+            text-align:
+                right;
+
+            font-size:
+                8px;
+        }
+
+
+        /* ==================================================
+           PAYMENT METHODS
+        ================================================== */
+
+        .payment-methods {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(2,1fr);
+
+            gap:
+                12px;
+
+            margin-top:
+                10px;
+        }
+
+
+        .payment-option {
+
+            position:
+                relative;
+
+            padding:
+                17px;
+
+            border:
+                1px solid
+                rgba(255,255,255,.08);
+
+            background:
+                rgba(255,255,255,.02);
+
+            transition:
+                .3s ease;
+
+            cursor:
+                pointer;
+        }
+
+
+        .payment-option:hover {
+
+            border-color:
+                rgba(185,160,106,.35);
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        .payment-option.selected {
+
+            border-color:
+                var(--gold);
+
+            background:
+                rgba(185,160,106,.045);
+
+            box-shadow:
+                inset 0 0 25px
+                rgba(185,160,106,.025);
+        }
+
+
+        .payment-option input {
+
+            position:
+                absolute;
+
+            opacity:
+                0;
+
+            pointer-events:
+                none;
+        }
+
+
+        .payment-title {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                9px;
+
+            color:
+                #d8d2c8;
+
+            font-size:
+                12px;
+
+            font-weight:
+                500;
+        }
+
+
+        .radio {
+
+            width:
+                15px;
+
+            height:
+                15px;
+
+            border:
+                1px solid
+                #5d574f;
+
+            border-radius:
+                50%;
+
+            position:
+                relative;
+
+            flex:
+                0 0 auto;
+        }
+
+
+        .payment-option.selected
+        .radio {
+
+            border-color:
+                var(--gold);
+        }
+
+
+        .payment-option.selected
+        .radio::after {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                7px;
+
+            height:
+                7px;
+
+            top:
+                3px;
+
+            left:
+                3px;
+
+            border-radius:
+                50%;
+
+            background:
+                var(--gold);
+        }
+
+
+        .payment-description {
+
+            margin-top:
+                8px;
+
+            padding-left:
+                24px;
+
+            color:
+                #6e685f;
+
+            font-size:
+                8px;
+
+            line-height:
+                1.6;
+        }
+
+
+        /* ==================================================
+           MOCK ONLINE PAYMENT
+        ================================================== */
+
+        .online-payment {
+
+            display:
+                none;
+
+            margin-top:
+                15px;
+
+            padding:
+                18px;
+
+            border:
+                1px solid
+                rgba(185,160,106,.14);
+
+            background:
+                rgba(185,160,106,.02);
+
+            animation:
+                onlinePaymentIn
+                .4s
+                ease
+                both;
+        }
+
+
+        .online-payment.show {
+            display:
+                block;
+        }
+
+
+        @keyframes onlinePaymentIn {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    translateY(8px);
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        .demo-note {
+
+            padding:
+                10px 12px;
+
+            margin-bottom:
+                15px;
+
+            border:
+                1px solid
+                rgba(185,160,106,.15);
+
+            background:
+                rgba(185,160,106,.03);
+
+            color:
+                #8b847a;
+
+            font-size:
+                8px;
+
+            line-height:
+                1.6;
+        }
+
+
+        .card-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                1.4fr .6fr;
+
+            gap:
+                12px;
+        }
+
+
+        /* ==================================================
+           SECURITY DEPOSIT
+        ================================================== */
+
+        .deposit-box {
+
+            margin-top:
+                16px;
+
+            padding:
+                15px 17px;
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            gap:
+                20px;
+
+            background:
+                rgba(255,255,255,.018);
+
+            border:
+                1px solid
+                rgba(255,255,255,.06);
+        }
+
+
+        .deposit-box span {
+
+            color:
+                #706960;
+
+            font-size:
+                9px;
+        }
+
+
+        .deposit-box strong {
+
+            color:
+                #bcb5ab;
+
+            font-size:
+                11px;
+
+            font-weight:
+                500;
+        }
+
+
+        .deposit-note {
+
+            margin-top:
+                8px;
+
+            color:
+                #555047;
+
+            font-size:
+                8px;
+
+            line-height:
+                1.6;
+        }
+
+
+        /* ==================================================
+           TERMS
+        ================================================== */
+
+        .terms {
+
+            display:
+                flex;
+
+            gap:
+                10px;
+
+            align-items:
+                flex-start;
+
+            color:
+                #6e685f;
+
+            font-size:
+                9px;
+
+            line-height:
+                1.7;
+
+            cursor:
+                pointer;
+        }
+
+
+        .terms input {
+
+            width:
+                16px;
+
+            height:
+                16px;
+
+            margin-top:
+                2px;
+
+            accent-color:
+                var(--gold);
+
+            flex:
+                0 0 auto;
+        }
+
+
+        .terms a {
+
+            color:
+                #9a9388;
+
+            text-decoration:
+                underline;
+
+            text-underline-offset:
+                2px;
+        }
+
+
+        /* ==================================================
+           CONFIRM BUTTON
+        ================================================== */
+
+        .confirm-button {
+
+            position:
+                relative;
+
+            width:
+                100%;
+
+            height:
+                58px;
+
+            margin-top:
+                24px;
+
+            overflow:
+                hidden;
+
+            border:
+                1px solid
+                var(--gold);
+
+            background:
+                var(--gold);
+
+            color:
+                #080706;
+
+            font-size:
+                10px;
+
+            font-weight:
+                700;
+
+            letter-spacing:
+                2px;
+
+            transition:
+                .35s ease;
+        }
+
+
+        .confirm-button::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            top:
+                0;
+
+            left:
+                -120%;
+
+            width:
+                55%;
+
+            height:
+                100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255,255,255,.48),
+                    transparent
+                );
+
+            transform:
+                skewX(-20deg);
+
+            transition:
+                left .7s ease;
+        }
+
+
+        .confirm-button:hover::before {
+            left:
+                140%;
+        }
+
+
+        .confirm-button:hover {
+
+            background:
+                var(--gold-light);
+
+            transform:
+                translateY(-4px);
+
+            box-shadow:
+                0 18px 40px
+                rgba(185,160,106,.16);
+        }
+
+
+        .confirm-button:disabled {
+
+            opacity:
+                .55;
+
+            cursor:
+                not-allowed;
+
+            transform:
+                none;
+        }
+
+
+        /* ==================================================
+           MESSAGE
+        ================================================== */
+
+        .form-message {
+
+            min-height:
+                20px;
+
+            margin-top:
+                12px;
+
+            text-align:
+                center;
+
+            font-size:
+                9px;
+
+            line-height:
+                1.6;
+        }
+
+
+        .form-message.error {
+            color:
+                var(--danger);
+        }
+
+
+        .form-message.success {
+            color:
+                var(--success);
+        }
+
+
+        /* ==================================================
+           SUCCESS MODAL
+        ================================================== */
+
+        .success-modal {
+
+            position:
+                fixed;
+
+            inset:
+                0;
+
+            z-index:
+                5000;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            padding:
+                20px;
+
+            background:
+                rgba(0,0,0,.84);
+
+            backdrop-filter:
+                blur(15px);
+
+            opacity:
+                0;
+
+            visibility:
+                hidden;
+
+            transition:
+                .4s ease;
+        }
+
+
+        .success-modal.active {
+
+            opacity:
+                1;
+
+            visibility:
+                visible;
+        }
+
+
+        .success-box {
+
+            width:
+                min(520px,100%);
+
+            padding:
+                48px 35px;
+
+            text-align:
+                center;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #11110f,
+                    #0a0a0a
+                );
+
+            border:
+                1px solid
+                rgba(185,160,106,.32);
+
+            box-shadow:
+                0 40px 100px
+                rgba(0,0,0,.65);
+
+            transform:
+                translateY(25px)
+                scale(.96);
+
+            transition:
+                .5s cubic-bezier(.16,1,.3,1);
+        }
+
+
+        .success-modal.active
+        .success-box {
+
+            transform:
+                translateY(0)
+                scale(1);
+        }
+
+
+        .success-icon {
+
+            width:
+                66px;
+
+            height:
+                66px;
+
+            margin:
+                0 auto 20px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border:
+                1px solid
+                var(--gold);
+
+            border-radius:
+                50%;
+
+            color:
+                var(--gold-light);
+
+            font-size:
+                28px;
+
+            animation:
+                successPulse
+                2s
+                ease-in-out
+                infinite;
+        }
+
+
+        @keyframes successPulse {
+
+            0%,
+            100% {
+
+                box-shadow:
+                    0 0 0
+                    rgba(185,160,106,0);
+            }
+
+            50% {
+
+                box-shadow:
+                    0 0 35px
+                    rgba(185,160,106,.16);
+            }
+
+        }
+
+
+        .success-box p {
+
+            color:
+                #756f67;
+
+            font-size:
+                10px;
+
+            letter-spacing:
+                3px;
+
+            margin-bottom:
+                12px;
+        }
+
+
+        .success-box h2 {
+
+            font-size:
+                36px;
+
+            font-weight:
+                500;
+
+            margin-bottom:
+                12px;
+        }
+
+
+        .success-box h2 span {
+
+            color:
+                var(--gold);
+        }
+
+
+        .success-box .booking-number {
+
+            color:
+                var(--gray);
+
+            font-size:
+                10px;
+
+            margin-bottom:
+                10px;
+        }
+
+
+        .success-box .payment-status {
+
+            color:
+                var(--success);
+
+            font-size:
+                10px;
+
+            margin-bottom:
+                25px;
+        }
+
+
+        .success-close {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            min-width:
+                180px;
+
+            height:
+                46px;
+
+            border:
+                1px solid
+                var(--gold);
+
+            background:
+                transparent;
+
+            color:
+                var(--gold-light);
+
+            font-size:
+                9px;
+
+            letter-spacing:
+                1.5px;
+
+            transition:
+                .3s ease;
+        }
+
+
+        .success-close:hover {
+
+            background:
+                var(--gold);
+
+            color:
+                #080706;
+        }
+
+
+        /* ==================================================
+           FOOTER
+        ================================================== */
+
+        footer {
+
+            margin-top:
+                90px;
+
+            padding-top:
+                25px;
+
+            border-top:
+                1px solid
+                var(--line);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            color:
+                #5f5951;
+
+            font-size:
+                10px;
+        }
+
+
+        /* ==================================================
+           TABLET
+        ================================================== */
+
+        @media (max-width:1050px) {
+
+            .booking-layout {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .car-summary {
+
+                position:
+                    relative;
+
+                top:
+                    auto;
+
+                max-width:
+                    750px;
+
+                margin:
+                    0 auto;
+            }
+
+
+            .form-card {
+
+                max-width:
+                    750px;
+
+                margin:
+                    0 auto;
+            }
+
+        }
+
+
+        /* ==================================================
+           MOBILE
+        ================================================== */
+
+        @media (max-width:650px) {
+
+            .navbar {
+
+                height:
+                    76px;
+
+                padding:
+                    0 5%;
+            }
+
+
+            .logo {
+
+                font-size:
+                    19px;
+
+                letter-spacing:
+                    3px;
+            }
+
+
+            .back-button {
+
+                padding:
+                    9px 11px;
+
+                font-size:
+                    8px;
+            }
+
+
+            .page {
+
+                width:
+                    90%;
+
+                padding:
+                    100px 0 65px;
+            }
+
+
+            .heading {
+
+                margin-bottom:
+                    35px;
+            }
+
+
+            .heading h1 {
+
+                font-size:
+                    50px;
+
+                letter-spacing:
+                    -4px;
+            }
+
+
+            .form-card {
+
+                padding:
+                    25px 20px;
+            }
+
+
+            .form-grid {
+
+                grid-template-columns:
+                    1fr;
+
+                gap:
+                    14px;
+            }
+
+
+            .field.full {
+
+                grid-column:
+                    auto;
+            }
+
+
+            .summary-image {
+
+                height:
+                    260px;
+            }
+
+
+            .date-info {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .payment-methods {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .card-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .summary-row.total strong {
+
+                font-size:
+                    27px;
+            }
+
+
+            footer {
+
+                flex-direction:
+                    column;
+
+                gap:
+                    10px;
+
+                text-align:
+                    center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         PAGE REVEAL
+    ========================================== -->
+
+    <div class="page-reveal"></div>
+
+
+    <!-- =========================================
+         BACKGROUND
+    ========================================== -->
+
+    <div class="background">
+
+        <div class="glow-one"></div>
+
+        <div class="glow-two"></div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         NAVIGATION
+    ========================================== -->
+
+    <header class="navbar">
+
+        <a
+            href="home.html"
+            class="logo"
+        >
+            DRIVE<span>LUX</span>
+        </a>
+
+
+        <a
+            href="home.html#cars"
+            class="back-button"
+        >
+
+            <span>
+                ←
+            </span>
+
+            BACK TO COLLECTION
+
+        </a>
+
+    </header>
+
+
+
+    <!-- =========================================
+         MAIN
+    ========================================== -->
+
+    <main class="page">
+
+
+        <div class="heading">
+
+            <p class="heading-label">
+                RESERVE YOUR VEHICLE
+            </p>
+
+
+            <h1>
+
+                BOOK YOUR
+
+                <span>
+                    JOURNEY.
+                </span>
+
+            </h1>
+
+        </div>
+
+
+
+        <div class="booking-layout">
+
+
+            <!-- =====================================
+                 CAR SUMMARY
+            ====================================== -->
+
+            <aside class="car-summary">
+
+                <div class="summary-image">
+
+                    <img
+                        id="summaryImage"
+                        src=""
+                        alt=""
+                    >
+
+                    <div class="summary-overlay"></div>
+
+
+                    <div
+                        class="summary-number"
+                        id="summaryNumber"
+                    >
+                        01
+                    </div>
+
+                </div>
+
+
+                <div class="summary-content">
+
+                    <p
+                        class="summary-category"
+                        id="summaryCategory"
+                    >
+                        SPORT
+                    </p>
+
+
+                    <p
+                        class="summary-brand"
+                        id="summaryBrand"
+                    >
+                        BMW
+                    </p>
+
+
+                    <h2
+                        class="summary-title"
+                        id="summaryTitle"
+                    >
+                        M4 Competition
+                    </h2>
+
+
+                    <div
+                        class="summary-price"
+                        id="summaryPrice"
+                    >
+                        AED 450
+                        <span>
+                            / day
+                        </span>
+                    </div>
+
+                </div>
+
+            </aside>
+
+
+
+            <!-- =====================================
+                 FORM
+            ====================================== -->
+
+            <section class="form-card">
+
+
+                <!-- =================================
+                     01 CUSTOMER
+                ================================== -->
+
+                <div class="form-section">
+
+                    <p class="form-label">
+                        01 / YOUR DETAILS
+                    </p>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="field">
+
+                            <label for="fullName">
+                                Full name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="fullName"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                            >
+
+                            <small
+                                class="error"
+                                id="nameError"
+                            ></small>
+
+                        </div>
+
+
+
+                        <div class="field">
+
+                            <label for="phone">
+                                Phone number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                placeholder="+971 50 000 0000"
+                                autocomplete="tel"
+                            >
+
+                            <small
+                                class="error"
+                                id="phoneError"
+                            ></small>
+
+                        </div>
+
+
+
+                        <div class="field full">
+
+                            <label for="email">
+                                Email address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                            >
+
+                            <small
+                                class="error"
+                                id="emailError"
+                            ></small>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================
+                     02 LOCATION
+                ================================== -->
+
+                <div class="form-section">
+
+                    <p class="form-label">
+                        02 / PICK-UP & RETURN
+                    </p>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="field">
+
+                            <label for="pickupLocation">
+                                Pick-up location
+                            </label>
+
+                            <select
+                                id="pickupLocation"
+                            >
+
+                                <option value="">
+                                    Select pick-up location
+                                </option>
+
+                                <option value="DriveLux Al Ain">
+                                    DriveLux Al Ain
+                                </option>
+
+                                <option value="DriveLux Abu Dhabi">
+                                    DriveLux Abu Dhabi
+                                </option>
+
+                                <option value="DriveLux Dubai">
+                                    DriveLux Dubai
+                                </option>
+
+                                <option value="Abu Dhabi Airport">
+                                    Abu Dhabi Airport
+                                </option>
+
+                                <option value="Dubai Airport">
+                                    Dubai Airport
+                                </option>
+
+                            </select>
+
+
+                            <small
+                                class="error"
+                                id="pickupLocationError"
+                            ></small>
+
+                        </div>
+
+
+
+                        <div class="field">
+
+                            <label for="returnLocation">
+                                Return location
+                            </label>
+
+                            <select
+                                id="returnLocation"
+                            >
+
+                                <option value="">
+                                    Select return location
+                                </option>
+
+                                <option value="same">
+                                    Same as pick-up
+                                </option>
+
+                                <option value="DriveLux Al Ain">
+                                    DriveLux Al Ain
+                                </option>
+
+                                <option value="DriveLux Abu Dhabi">
+                                    DriveLux Abu Dhabi
+                                </option>
+
+                                <option value="DriveLux Dubai">
+                                    DriveLux Dubai
+                                </option>
+
+                                <option value="Abu Dhabi Airport">
+                                    Abu Dhabi Airport
+                                </option>
+
+                                <option value="Dubai Airport">
+                                    Dubai Airport
+                                </option>
+
+                            </select>
+
+
+                            <small
+                                class="error"
+                                id="returnLocationError"
+                            ></small>
+
+                        </div>
+
+
+
+                        <div class="field">
+
+                            <label for="pickupDate">
+                                Pick-up date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="pickupDate"
+                            >
+
+                            <small
+                                class="error"
+                                id="pickupDateError"
+                            ></small>
+
+                        </div>
+
+
+
+                        <div class="field">
+
+                            <label for="pickupTime">
+                                Pick-up time
+                            </label>
+
+                            <input
+                                type="time"
+                                id="pickupTime"
+                            >
+
+                            <small
+                                class="error"
+                                id="pickupTimeError"
+                            ></small>
+
+                        </div>
+
+
+
+                        <div class="field">
+
+                            <label for="returnDate">
+                                Return date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="returnDate"
+                            >
+
+                            <small
+                                class="error"
+                                id="returnDateError"
+                            ></small>
+
+                        </div>
+
+
+
+                        <div class="field">
+
+                            <label for="returnTime">
+                                Return time
+                            </label>
+
+                            <input
+                                type="time"
+                                id="returnTime"
+                            >
+
+                            <small
+                                class="error"
+                                id="returnTimeError"
+                            ></small>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- DATE SUMMARY -->
+
+                    <div class="date-info">
+
+                        <div
+                            class="date-box"
+                            id="daysBox"
+                        >
+
+                            <span>
+                                RENTAL DAYS
+                            </span>
+
+                            <strong id="daysCount">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div
+                            class="date-box"
+                            id="rateBox"
+                        >
+
+                            <span>
+                                DAILY RATE
+                            </span>
+
+                            <strong id="dailyRate">
+                                AED 0
+                            </strong>
+
+                        </div>
+
+
+                        <div
+                            class="date-box"
+                            id="statusBox"
+                        >
+
+                            <span>
+                                STATUS
+                            </span>
+
+                            <strong id="dateStatus">
+                                Select dates
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================
+                     03 PRICE
+                ================================== -->
+
+                <div class="form-section">
+
+                    <p class="form-label">
+                        03 / FULL PRICE
+                    </p>
+
+
+                    <div class="price-summary">
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Vehicle
+                            </span>
+
+                            <strong id="summaryVehicle">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Pick-up
+                            </span>
+
+                            <strong id="summaryPickup">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Return
+                            </span>
+
+                            <strong id="summaryReturn">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Rental duration
+                            </span>
+
+                            <strong id="summaryDays">
+                                0 days
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Daily rate
+                            </span>
+
+                            <strong id="summaryRate">
+                                AED 0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-row total">
+
+                            <span>
+                                Total rental
+                            </span>
+
+                            <strong id="totalPrice">
+                                AED 0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="price-helper">
+                        Rental total = daily rate × rental days.
+                    </p>
+
+
+                    <!-- DEPOSIT -->
+
+                    <div class="deposit-box">
+
+                        <span>
+                            Security deposit / hold
+                        </span>
+
+                        <strong>
+                            AED 3,000
+                        </strong>
+
+                    </div>
+
+
+                    <p class="deposit-note">
+
+                        The security deposit is shown separately
+                        and is not added to your rental total.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================
+                     04 PAYMENT
+                ================================== -->
+
+                <div class="form-section">
+
+                    <p class="form-label">
+                        04 / PAYMENT METHOD
+                    </p>
+
+
+                    <div class="payment-methods">
+
+
+                        <label
+                            class="payment-option selected"
+                            data-payment="pickup"
+                        >
+
+                            <input
+                                type="radio"
+                                name="payment"
+                                value="pickup"
+                                checked
+                            >
+
+
+                            <div class="payment-title">
+
+                                <span class="radio"></span>
+
+                                Pay at Pickup
+
+                            </div>
+
+
+                            <p class="payment-description">
+
+                                Reserve now and pay when
+                                you collect the vehicle.
+
+                            </p>
+
+                        </label>
+
+
+
+                        <label
+                            class="payment-option"
+                            data-payment="online"
+                        >
+
+                            <input
+                                type="radio"
+                                name="payment"
+                                value="online"
+                            >
+
+
+                            <div class="payment-title">
+
+                                <span class="radio"></span>
+
+                                Pay Online
+
+                            </div>
+
+
+                            <p class="payment-description">
+
+                                Demo online checkout for
+                                this student project.
+
+                            </p>
+
+                        </label>
+
+
+                    </div>
+
+
+
+                    <!-- DEMO CHECKOUT -->
+
+                    <div
+                        class="online-payment"
+                        id="onlinePayment"
+                    >
+
+                        <div class="demo-note">
+
+                            Demo checkout only — do not enter
+                            real card details. This interface
+                            demonstrates how an online payment
+                            step could appear in the final system.
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+
+                            <div class="field full">
+
+                                <label>
+                                    Cardholder name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="cardName"
+                                    placeholder="Name on card"
+                                >
+
+                            </div>
+
+
+                            <div class="field full">
+
+                                <label>
+                                    Card number
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="cardNumber"
+                                    placeholder="•••• •••• •••• ••••"
+                                    maxlength="19"
+                                    inputmode="numeric"
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>
+                                    Expiry
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="expiry"
+                                    placeholder="MM / YY"
+                                    maxlength="7"
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>
+                                    CVV
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="cvv"
+                                    placeholder="•••"
+                                    maxlength="4"
+                                    inputmode="numeric"
+                                >
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================
+                     05 CONFIRM
+                ================================== -->
+
+                <div class="form-section">
+
+                    <p class="form-label">
+                        05 / CONFIRM
+                    </p>
+
+
+                    <label class="terms">
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                        >
+
+                        <span>
+
+                            I agree to the
+                            <a href="#">
+                                DriveLux rental terms
+                            </a>
+                            and confirm that the
+                            information provided is correct.
+
+                        </span>
+
+                    </label>
+
+
+                    <small
+                        class="error"
+                        id="termsError"
+                    ></small>
+
+
+                    <button
+                        type="button"
+                        class="confirm-button"
+                        id="confirmButton"
+                    >
+                        CONFIRM BOOKING
+                    </button>
+
+
+                    <div
+                        class="form-message"
+                        id="formMessage"
+                    ></div>
+
+                </div>
+
+
+            </section>
+
+        </div>
+
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <div class="logo">
+                DRIVE<span>LUX</span>
+            </div>
+
+
+            <div>
+                Premium Car Rental Management System
+            </div>
+
+
+            <div>
+                © 2026 DriveLux
+            </div>
+
+        </footer>
+
+    </main>
+
+
+
+    <!-- =========================================
+         SUCCESS MODAL
+    ========================================== -->
+
+    <div
+        class="success-modal"
+        id="successModal"
+    >
+
+        <div class="success-box">
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+
+            <p>
+                BOOKING CONFIRMED
+            </p>
+
+
+            <h2>
+                DRIVE<span>LUX</span>
+            </h2>
+
+
+            <div
+                class="booking-number"
+                id="bookingNumber"
+            >
+                Booking reference
+            </div>
+
+
+            <div
+                class="payment-status"
+                id="paymentStatus"
+            >
+                Payment method
+            </div>
+
+
+            <button
+                type="button"
+                class="success-close"
+                id="successClose"
+            >
+                BACK TO HOME
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+        "use strict";
+
+
+        /* ==================================================
+           AUTHENTICATION
+        ================================================== */
+
+        if (
+            localStorage.getItem(
+                "driveluxLoggedIn"
+            ) !== "true"
+        ) {
+
+            window.location.href =
+                "login.html";
+
+        }
+
+
+        /* ==================================================
+           12 CAR DATA
+        ================================================== */
+
+        const cars = {
+
+            "bmw-m4": {
+                brand: "BMW",
+                title: "M4 Competition",
+                category: "SPORT",
+                price: 450,
+                image:
+                    "images/cars/bmw-m4-1.jpg"
+            },
+
+            "mercedes-amg-gt": {
+                brand: "MERCEDES-BENZ",
+                title: "AMG GT",
+                category: "LUXURY",
+                price: 550,
+                image:
+                    "images/cars/mercedes-amg-gt-1.jpg"
+            },
+
+            "porsche-911": {
+                brand: "PORSCHE",
+                title: "911 Carrera",
+                category: "SPORT",
+                price: 700,
+                image:
+                    "images/cars/porsche9111-1.jpg"
+            },
+
+            "range-rover": {
+                brand: "RANGE ROVER",
+                title: "Sport",
+                category: "SUV",
+                price: 550,
+                image:
+                    "images/cars/range-rover-sport-1.jpg"
+            },
+
+            "tesla-model-s": {
+                brand: "TESLA",
+                title: "Model S",
+                category: "ELECTRIC",
+                price: 420,
+                image:
+                    "images/cars/tesla-model-s-1.jpg"
+            },
+
+            "bmw-7-series": {
+                brand: "BMW",
+                title: "7 Series",
+                category: "LUXURY",
+                price: 650,
+                image:
+                    "images/cars/bmw-7-series-1.jpg"
+            },
+
+            "audi-r8": {
+                brand: "AUDI",
+                title: "R8 V10",
+                category: "SPORT",
+                price: 750,
+                image:
+                    "images/cars/audi-r8-1.jpg"
+            },
+
+            "mercedes-gle": {
+                brand: "MERCEDES-BENZ",
+                title: "GLE 53",
+                category: "SUV",
+                price: 480,
+                image:
+                    "images/cars/mercedes-gle-53-1.jpg"
+            },
+
+            "porsche-cayenne": {
+                brand: "PORSCHE",
+                title: "Cayenne",
+                category: "SUV",
+                price: 520,
+                image:
+                    "images/cars/porsche-cayenne-1.jpg"
+            },
+
+            "mercedes-eqs": {
+                brand: "MERCEDES-BENZ",
+                title: "EQS",
+                category: "ELECTRIC",
+                price: 600,
+                image:
+                    "images/cars/mercedes-eqs-1.jpg"
+            },
+
+            "audi-q8": {
+                brand: "AUDI",
+                title: "Q8",
+                category: "LUXURY",
+                price: 500,
+                image:
+                    "images/cars/audi-q8-1.jpg"
+            },
+
+            "bmw-x5": {
+                brand: "BMW",
+                title: "X5",
+                category: "SUV",
+                price: 490,
+                image:
+                    "images/cars/bmw-x5-1.jpg"
+            }
+
+        };
+
+
+        /* ==================================================
+           SELECTED CAR
+        ================================================== */
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        const carId =
+            params.get("car") ||
+            "bmw-m4";
+
+
+        const car =
+            cars[carId] ||
+            cars["bmw-m4"];
+
+
+        /* ==================================================
+           ELEMENTS
+        ================================================== */
+
+        const summaryImage =
+            document.getElementById(
+                "summaryImage"
+            );
+
+
+        const summaryCategory =
+            document.getElementById(
+                "summaryCategory"
+            );
+
+
+        const summaryBrand =
+            document.getElementById(
+                "summaryBrand"
+            );
+
+
+        const summaryTitle =
+            document.getElementById(
+                "summaryTitle"
+            );
+
+
+        const summaryPrice =
+            document.getElementById(
+                "summaryPrice"
+            );
+
+
+        const fullName =
+            document.getElementById(
+                "fullName"
+            );
+
+
+        const phone =
+            document.getElementById(
+                "phone"
+            );
+
+
+        const email =
+            document.getElementById(
+                "email"
+            );
+
+
+        const pickupLocation =
+            document.getElementById(
+                "pickupLocation"
+            );
+
+
+        const returnLocation =
+            document.getElementById(
+                "returnLocation"
+            );
+
+
+        const pickupDate =
+            document.getElementById(
+                "pickupDate"
+            );
+
+
+        const pickupTime =
+            document.getElementById(
+                "pickupTime"
+            );
+
+
+        const returnDate =
+            document.getElementById(
+                "returnDate"
+            );
+
+
+        const returnTime =
+            document.getElementById(
+                "returnTime"
+            );
+
+
+        const daysCount =
+            document.getElementById(
+                "daysCount"
+            );
+
+
+        const dailyRate =
+            document.getElementById(
+                "dailyRate"
+            );
+
+
+        const dateStatus =
+            document.getElementById(
+                "dateStatus"
+            );
+
+
+        const summaryVehicle =
+            document.getElementById(
+                "summaryVehicle"
+            );
+
+
+        const summaryPickup =
+            document.getElementById(
+                "summaryPickup"
+            );
+
+
+        const summaryReturn =
+            document.getElementById(
+                "summaryReturn"
+            );
+
+
+        const summaryDays =
+            document.getElementById(
+                "summaryDays"
+            );
+
+
+        const summaryRate =
+            document.getElementById(
+                "summaryRate"
+            );
+
+
+        const totalPrice =
+            document.getElementById(
+                "totalPrice"
+            );
+
+
+        const daysBox =
+            document.getElementById(
+                "daysBox"
+            );
+
+
+        const rateBox =
+            document.getElementById(
+                "rateBox"
+            );
+
+
+        const statusBox =
+            document.getElementById(
+                "statusBox"
+            );
+
+
+        const terms =
+            document.getElementById(
+                "terms"
+            );
+
+
+        const confirmButton =
+            document.getElementById(
+                "confirmButton"
+            );
+
+
+        const formMessage =
+            document.getElementById(
+                "formMessage"
+            );
+
+
+        const onlinePayment =
+            document.getElementById(
+                "onlinePayment"
+            );
+
+
+        const successModal =
+            document.getElementById(
+                "successModal"
+            );
+
+
+        const bookingNumber =
+            document.getElementById(
+                "bookingNumber"
+            );
+
+
+        const paymentStatus =
+            document.getElementById(
+                "paymentStatus"
+            );
+
+
+        const successClose =
+            document.getElementById(
+                "successClose"
+            );
+
+
+        /* ==================================================
+           LOAD CAR
+        ================================================== */
+
+        summaryImage.src =
+            car.image;
+
+
+        summaryImage.alt =
+            `${car.brand} ${car.title}`;
+
+
+        summaryBrand.textContent =
+            car.brand;
+
+
+        summaryTitle.textContent =
+            car.title;
+
+
+        summaryCategory.textContent =
+            car.category;
+
+
+        summaryPrice.innerHTML =
+            `
+            AED ${car.price}
+            <span>/ day</span>
+            `;
+
+
+        summaryVehicle.textContent =
+            `${car.brand} ${car.title}`;
+
+
+        dailyRate.textContent =
+            `AED ${car.price}`;
+
+
+        summaryRate.textContent =
+            `AED ${car.price}`;
+
+
+        /* ==================================================
+           USER PREFILL
+        ================================================== */
+
+        const savedUser =
+            localStorage.getItem(
+                "driveluxCurrentUser"
+            );
+
+
+        if (savedUser) {
+
+            try {
+
+                const user =
+                    JSON.parse(
+                        savedUser
+                    );
+
+
+                if (user.name) {
+                    fullName.value =
+                        user.name;
+                }
+
+
+                if (user.email) {
+                    email.value =
+                        user.email;
+                }
+
+
+                if (user.phone) {
+                    phone.value =
+                        user.phone;
+                }
+
+            }
+            catch {
+
+                // Invalid saved user ignored.
+
+            }
+
+        }
+
+
+        /* ==================================================
+           DATE MINIMUM
+        ================================================== */
+
+        const today =
+            new Date();
+
+
+        const todayString =
+            [
+                today.getFullYear(),
+
+                String(
+                    today.getMonth() + 1
+                ).padStart(2,"0"),
+
+                String(
+                    today.getDate()
+                ).padStart(2,"0")
+
+            ].join("-");
+
+
+        pickupDate.min =
+            todayString;
+
+
+        returnDate.min =
+            todayString;
+
+
+        /* ==================================================
+           FORMAT DATE
+        ================================================== */
+
+        function formatDate(
+            dateValue
+        ) {
+
+            if (!dateValue) {
+                return "-";
+            }
+
+
+            const date =
+                new Date(
+                    `${dateValue}T00:00:00`
+                );
+
+
+            return date.toLocaleDateString(
+                "en-AE",
+                {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                }
+            );
+
+        }
+
+
+        /* ==================================================
+           UPDATE LOCATION SUMMARY
+        ================================================== */
+
+        pickupLocation.addEventListener(
+            "change",
+            () => {
+
+                if (
+                    returnLocation.value ===
+                    "same"
+                ) {
+
+                    summaryReturn.textContent =
+                        pickupLocation.value ||
+                        "-";
+
+                }
+
+
+                summaryPickup.textContent =
+                    pickupLocation.value ||
+                    "-";
+
+            }
+        );
+
+
+        returnLocation.addEventListener(
+            "change",
+            () => {
+
+                if (
+                    returnLocation.value ===
+                    "same"
+                ) {
+
+                    summaryReturn.textContent =
+                        pickupLocation.value ||
+                        "-";
+
+                }
+                else {
+
+                    summaryReturn.textContent =
+                        returnLocation.value ||
+                        "-";
+
+                }
+
+            }
+        );
+
+
+        /* ==================================================
+           DATE CALCULATION
+        ================================================== */
+
+        function calculateDays() {
+
+            const pickup =
+                pickupDate.value;
+
+
+            const returnValue =
+                returnDate.value;
+
+
+            if (
+                !pickup ||
+                !returnValue
+            ) {
+
+                daysCount.textContent =
+                    "0";
+
+
+                dateStatus.textContent =
+                    "Select dates";
+
+
+                summaryDays.textContent =
+                    "0 days";
+
+
+                totalPrice.textContent =
+                    "AED 0";
+
+
+                daysBox.classList.remove(
+                    "highlight"
+                );
+
+
+                statusBox.classList.remove(
+                    "highlight"
+                );
+
+
+                return 0;
+
+            }
+
+
+            const start =
+                new Date(
+                    `${pickup}T00:00:00`
+                );
+
+
+            const end =
+                new Date(
+                    `${returnValue}T00:00:00`
+                );
+
+
+            const difference =
+                end.getTime() -
+                start.getTime();
+
+
+            const days =
+                Math.ceil(
+                    difference /
+                    (1000 * 60 * 60 * 24)
+                );
+
+
+            if (
+                days <= 0
+            ) {
+
+                daysCount.textContent =
+                    "0";
+
+
+                dateStatus.textContent =
+                    "Invalid";
+
+
+                summaryDays.textContent =
+                    "0 days";
+
+
+                totalPrice.textContent =
+                    "AED 0";
+
+
+                return 0;
+
+            }
+
+
+            const total =
+                days *
+                car.price;
+
+
+            daysCount.textContent =
+                days;
+
+
+            dateStatus.textContent =
+                days === 1
+                    ? "1 day"
+                    : `${days} days`;
+
+
+            summaryDays.textContent =
+                days === 1
+                    ? "1 day"
+                    : `${days} days`;
+
+
+            summaryRate.textContent =
+                `AED ${car.price}`;
+
+
+            totalPrice.textContent =
+                `AED ${total.toLocaleString()}`;
+
+
+            daysBox.classList.add(
+                "highlight"
+            );
+
+
+            rateBox.classList.add(
+                "highlight"
+            );
+
+
+            statusBox.classList.add(
+                "highlight"
+            );
+
+
+            return days;
+
+        }
+
+
+        pickupDate.addEventListener(
+            "change",
+            () => {
+
+                returnDate.min =
+                    pickupDate.value;
+
+
+                if (
+                    returnDate.value &&
+                    returnDate.value <
+                    pickupDate.value
+                ) {
+
+                    returnDate.value =
+                        "";
+
+                }
+
+
+                calculateDays();
+
+            }
+        );
+
+
+        returnDate.addEventListener(
+            "change",
+            () => {
+
+                calculateDays();
+
+            }
+        );
+
+
+        /* ==================================================
+           PAYMENT SELECTION
+        ================================================== */
+
+        const paymentOptions =
+            document.querySelectorAll(
+                ".payment-option"
+            );
+
+
+        let selectedPayment =
+            "pickup";
+
+
+        paymentOptions.forEach(
+            option => {
+
+                option.addEventListener(
+                    "click",
+                    () => {
+
+                        const radio =
+                            option.querySelector(
+                                "input"
+                            );
+
+
+                        radio.checked =
+                            true;
+
+
+                        selectedPayment =
+                            radio.value;
+
+
+                        paymentOptions.forEach(
+                            item => {
+
+                                item.classList.remove(
+                                    "selected"
+                                );
+
+                            }
+                        );
+
+
+                        option.classList.add(
+                            "selected"
+                        );
+
+
+                        if (
+                            selectedPayment ===
+                            "online"
+                        ) {
+
+                            onlinePayment.classList.add(
+                                "show"
+                            );
+
+                        }
+                        else {
+
+                            onlinePayment.classList.remove(
+                                "show"
+                            );
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* ==================================================
+           CARD NUMBER FORMATTING
+        ================================================== */
+
+        const cardNumber =
+            document.getElementById(
+                "cardNumber"
+            );
+
+
+        cardNumber.addEventListener(
+            "input",
+            () => {
+
+                const numbers =
+                    cardNumber.value
+                        .replace(
+                            /\D/g,
+                            ""
+                        )
+                        .slice(
+                            0,
+                            16
+                        );
+
+
+                cardNumber.value =
+                    numbers.replace(
+                        /(.{4})/g,
+                        "$1 "
+                    ).trim();
+
+            }
+        );
+
+
+        /* ==================================================
+           EXPIRY FORMATTING
+        ================================================== */
+
+        const expiry =
+            document.getElementById(
+                "expiry"
+            );
+
+
+        expiry.addEventListener(
+            "input",
+            () => {
+
+                const numbers =
+                    expiry.value
+                        .replace(
+                            /\D/g,
+                            ""
+                        )
+                        .slice(
+                            0,
+                            4
+                        );
+
+
+                if (
+                    numbers.length >= 3
+                ) {
+
+                    expiry.value =
+                        numbers.slice(0,2) +
+                        " / " +
+                        numbers.slice(2);
+
+                }
+                else {
+
+                    expiry.value =
+                        numbers;
+
+                }
+
+            }
+        );
+
+
+        /* ==================================================
+           VALIDATION
+        ================================================== */
+
+        function invalid(
+            input,
+            errorId,
+            message
+        ) {
+
+            input.classList.add(
+                "invalid"
+            );
+
+
+            document
+                .getElementById(
+                    errorId
+                )
+                .textContent =
+                message;
+
+        }
+
+
+        function clearInvalid(
+            input,
+            errorId
+        ) {
+
+            input.classList.remove(
+                "invalid"
+            );
+
+
+            document
+                .getElementById(
+                    errorId
+                )
+                .textContent =
+                "";
+
+        }
+
+
+        /* ==================================================
+           CONFIRM BOOKING
+        ================================================== */
+
+        confirmButton.addEventListener(
+            "click",
+            () => {
+
+                formMessage.textContent =
+                    "";
+
+
+                formMessage.className =
+                    "form-message";
+
+
+                clearInvalid(
+                    fullName,
+                    "nameError"
+                );
+
+
+                clearInvalid(
+                    phone,
+                    "phoneError"
+                );
+
+
+                clearInvalid(
+                    email,
+                    "emailError"
+                );
+
+
+                clearInvalid(
+                    pickupLocation,
+                    "pickupLocationError"
+                );
+
+
+                clearInvalid(
+                    returnLocation,
+                    "returnLocationError"
+                );
+
+
+                clearInvalid(
+                    pickupDate,
+                    "pickupDateError"
+                );
+
+
+                clearInvalid(
+                    pickupTime,
+                    "pickupTimeError"
+                );
+
+
+                clearInvalid(
+                    returnDate,
+                    "returnDateError"
+                );
+
+
+                clearInvalid(
+                    returnTime,
+                    "returnTimeError"
+                );
+
+
+                document
+                    .getElementById(
+                        "termsError"
+                    )
+                    .textContent =
+                    "";
+
+
+                let valid =
+                    true;
+
+
+                /* NAME */
+
+                if (
+                    fullName.value.trim().length < 2
+                ) {
+
+                    invalid(
+                        fullName,
+                        "nameError",
+                        "Please enter your full name."
+                    );
+
+                    valid = false;
+
+                }
+
+
+                /* PHONE */
+
+                if (
+                    phone.value.replace(
+                        /\D/g,
+                        ""
+                    ).length < 8
+                ) {
+
+                    invalid(
+                        phone,
+                        "phoneError",
+                        "Please enter a valid phone number."
+                    );
+
+                    valid = false;
+
+                }
+
+
+                /* EMAIL */
+
+                if (
+                    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/
+                        .test(
+                            email.value.trim()
+                        )
+                ) {
+
+                    invalid(
+                        email,
+                        "emailError",
+                        "Please enter a valid email address."
+                    );
+
+                    valid = false;
+
+                }
+
+
+                /* LOCATIONS */
+
+                if (
+                    !pickupLocation.value
+                ) {
+
+                    invalid(
+                        pickupLocation,
+                        "pickupLocationError",
+                        "Please choose a pick-up location."
+                    );
+
+                    valid = false;
+
+                }
+
+
+                if (
+                    !returnLocation.value
+                ) {
+
+                    invalid(
+                        returnLocation,
+                        "returnLocationError",
+                        "Please choose a return location."
+                    );
+
+                    valid = false;
+
+                }
+
+
+                /* SAME LOCATION */
+
+                let finalReturnLocation =
+                    returnLocation.value;
+
+
+                if (
+                    finalReturnLocation ===
+                    "same"
+                ) {
+
+                    finalReturnLocation =
+                        pickupLocation.value;
+
+                }
+
+
+                /* DATES */
+
+                if (
+                    !pickupDate.value
+                ) {
+
+                    invalid(
+                        pickupDate,
+                        "pickupDateError",
+                        "Please choose a pick-up date."
+                    );
+
+                    valid = false;
+
+                }
+
+
+                if (
+                    !returnDate.value
+                ) {
+
+                    invalid(
+                        returnDate,
+                        "returnDateError",
+                        "Please choose a return date."
+                    );
+
+                    valid = false;
+
+                }
+
+
+                /* TIMES */
+
+                if (
+                    !pickupTime.value
+                ) {
+
+                    invalid(
+                        pickupTime,
+                        "pickupTimeError",
+                        "Please choose a pick-up time."
+                    );
+
+                    valid = false;
+
+                }
+
+
+                if (
+                    !returnTime.value
+                ) {
+
+                    invalid(
+                        returnTime,
+                        "returnTimeError",
+                        "Please choose a return time."
+                    );
+
+                    valid = false;
+
+                }
+
+
+                /* DAYS */
+
+                const days =
+                    calculateDays();
+
+
+                if (
+                    days <= 0
+                ) {
+
+                    invalid(
+                        returnDate,
+                        "returnDateError",
+                        "Return date must be after the pick-up date."
+                    );
+
+                    valid = false;
+
+                }
+
+
+                /* PAYMENT */
+
+                if (
+                    selectedPayment ===
+                    "online"
+                ) {
+
+                    const cardName =
+                        document.getElementById(
+                            "cardName"
+                        );
+
+
+                    const cardNameError =
+                        document.createElement(
+                            "small"
+                        );
+
+
+                    if (
+                        !cardName.value.trim()
+                    ) {
+
+                        cardName.style.borderColor =
+                            "rgba(209,122,122,.7)";
+
+                        valid = false;
+
+                    }
+                    else {
+
+                        cardName.style.borderColor =
+                            "";
+
+                    }
+
+
+                    const cardDigits =
+                        cardNumber.value
+                            .replace(
+                                /\D/g,
+                                ""
+                            );
+
+
+                    if (
+                        cardDigits.length !== 16
+                    ) {
+
+                        cardNumber.style.borderColor =
+                            "rgba(209,122,122,.7)";
+
+                        valid = false;
+
+                    }
+                    else {
+
+                        cardNumber.style.borderColor =
+                            "";
+
+                    }
+
+
+                    const expiryDigits =
+                        expiry.value
+                            .replace(
+                                /\D/g,
+                                ""
+                            );
+
+
+                    if (
+                        expiryDigits.length !== 4
+                    ) {
+
+                        expiry.style.borderColor =
+                            "rgba(209,122,122,.7)";
+
+                        valid = false;
+
+                    }
+                    else {
+
+                        expiry.style.borderColor =
+                            "";
+
+                    }
+
+
+                    const cvv =
+                        document.getElementById(
+                            "cvv"
+                        );
+
+
+                    if (
+                        !/^\d{3,4}$/.test(
+                            cvv.value
+                        )
+                    ) {
+
+                        cvv.style.borderColor =
+                            "rgba(209,122,122,.7)";
+
+                        valid = false;
+
+                    }
+                    else {
+
+                        cvv.style.borderColor =
+                            "";
+
+                    }
+
+                }
+
+
+                /* TERMS */
+
+                if (
+                    !terms.checked
+                ) {
+
+                    document
+                        .getElementById(
+                            "termsError"
+                        )
+                        .textContent =
+                        "Please accept the rental terms.";
+
+                    valid = false;
+
+                }
+
+
+                if (!valid) {
+
+                    formMessage.textContent =
+                        "Please correct the highlighted fields.";
+
+                    formMessage.className =
+                        "form-message error";
+
+                    return;
+
+                }
+
+
+                /* ==================================================
+                   CREATE BOOKING
+                ================================================== */
+
+                const reference =
+                    "DL-" +
+                    Date.now()
+                        .toString()
+                        .slice(-8);
+
+
+                const total =
+                    days *
+                    car.price;
+
+
+                const paymentLabel =
+                    selectedPayment ===
+                    "online"
+                        ? "Online payment (demo)"
+                        : "Pay at pickup";
+
+
+                const booking = {
+
+                    reference:
+
+                        reference,
+
+                    carId:
+
+                        carId,
+
+                    car:
+
+                        `${car.brand} ${car.title}`,
+
+                    name:
+
+                        fullName.value.trim(),
+
+                    email:
+
+                        email.value.trim()
+                            .toLowerCase(),
+
+                    phone:
+
+                        phone.value.trim(),
+
+                    pickupLocation:
+
+                        pickupLocation.value,
+
+                    returnLocation:
+
+                        finalReturnLocation,
+
+                    pickupDate:
+
+                        pickupDate.value,
+
+                    pickupTime:
+
+                        pickupTime.value,
+
+                    returnDate:
+
+                        returnDate.value,
+
+                    returnTime:
+
+                        returnTime.value,
+
+                    days:
+
+                        days,
+
+                    dailyRate:
+
+                        car.price,
+
+                    total:
+
+                        total,
+
+                    securityDeposit:
+
+                        3000,
+
+                    paymentMethod:
+
+                        paymentLabel,
+
+                    status:
+
+                        "Confirmed",
+
+                    createdAt:
+
+                        new Date().toISOString()
+
+                };
+
+
+                /* ==================================================
+                   SAVE
+                ================================================== */
+
+                let bookings =
+                    [];
+
+
+                try {
+
+                    const stored =
+                        localStorage.getItem(
+                            "driveluxBookings"
+                        );
+
+
+                    if (stored) {
+
+                        bookings =
+                            JSON.parse(
+                                stored
+                            );
+
+                    }
+
+
+                    if (
+                        !Array.isArray(
+                            bookings
+                        )
+                    ) {
+
+                        bookings =
+                            [];
+
+                    }
+
+                }
+                catch {
+
+                    bookings =
+                        [];
+
+                }
+
+
+                bookings.push(
+                    booking
+                );
+
+
+                localStorage.setItem(
+                    "driveluxBookings",
+                    JSON.stringify(
+                        bookings
+                    )
+                );
+
+
+                /* ==================================================
+                   SUCCESS
+                ================================================== */
+
+                bookingNumber.textContent =
+                    `Booking reference: ${reference}`;
+
+
+                paymentStatus.textContent =
+                    `Payment: ${paymentLabel}`;
+
+
+                successModal.classList.add(
+                    "active"
+                );
+
+            }
+        );
+
+
+        /* ==================================================
+           SUCCESS CLOSE
+        ================================================== */
+
+        successClose.addEventListener(
+            "click",
+            () => {
+
+                window.location.href =
+                    "home.html";
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

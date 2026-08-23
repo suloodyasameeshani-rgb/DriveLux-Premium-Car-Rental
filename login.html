@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="DriveLux premium car rental login"
+    >
+
+    <title>DriveLux | Sign In</title>
+
+
+    <!-- =========================================
+         FONT
+    ========================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family:
+                "Manrope",
+                sans-serif;
+
+            background:
+                #070707;
+
+            color:
+                #f1eee6;
+
+            overflow:
+                hidden;
+        }
+
+
+        :root {
+
+            --gold:
+                #b9a06a;
+
+            --gold-light:
+                #d8c08a;
+
+            --white:
+                #f1eee6;
+
+            --gray:
+                #817c73;
+
+            --danger:
+                #c97979;
+
+            --success:
+                #aeca87;
+        }
+
+
+        /* =========================================
+           CINEMATIC INTRO
+        ========================================== */
+
+        .intro {
+
+            position:
+                fixed;
+
+            inset:
+                0;
+
+            z-index:
+                99999;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            flex-direction:
+                column;
+
+            background:
+                #070707;
+
+            perspective:
+                1000px;
+
+            animation:
+                introExit
+                1s
+                2.9s
+                cubic-bezier(.76,0,.24,1)
+                forwards;
+        }
+
+
+        .intro-glow {
+
+            position:
+                absolute;
+
+            width:
+                350px;
+
+            height:
+                350px;
+
+            border-radius:
+                50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(185,160,106,.17),
+                    transparent 68%
+                );
+
+            filter:
+                blur(25px);
+
+            animation:
+                glowPulse
+                3s
+                ease-in-out
+                infinite;
+        }
+
+
+        .intro-ring {
+
+            position:
+                absolute;
+
+            border-radius:
+                50%;
+
+            border:
+                1px solid
+                rgba(185,160,106,.17);
+
+            transform-style:
+                preserve-3d;
+        }
+
+
+        .ring-one {
+
+            width:
+                170px;
+
+            height:
+                170px;
+
+            animation:
+                ringOne
+                7s
+                linear
+                infinite;
+        }
+
+
+        .ring-two {
+
+            width:
+                250px;
+
+            height:
+                250px;
+
+            border-color:
+                rgba(255,255,255,.06);
+
+            animation:
+                ringTwo
+                11s
+                linear
+                infinite reverse;
+        }
+
+
+        .ring-three {
+
+            width:
+                330px;
+
+            height:
+                330px;
+
+            border-color:
+                rgba(185,160,106,.07);
+
+            animation:
+                ringThree
+                15s
+                linear
+                infinite;
+        }
+
+
+        @keyframes ringOne {
+
+            from {
+                transform:
+                    rotateX(68deg)
+                    rotateZ(0deg);
+            }
+
+            to {
+                transform:
+                    rotateX(68deg)
+                    rotateZ(360deg);
+            }
+        }
+
+
+        @keyframes ringTwo {
+
+            from {
+                transform:
+                    rotateY(68deg)
+                    rotateZ(360deg);
+            }
+
+            to {
+                transform:
+                    rotateY(68deg)
+                    rotateZ(0deg);
+            }
+        }
+
+
+        @keyframes ringThree {
+
+            from {
+                transform:
+                    rotateX(70deg)
+                    rotateY(15deg)
+                    rotateZ(0deg);
+            }
+
+            to {
+                transform:
+                    rotateX(70deg)
+                    rotateY(15deg)
+                    rotateZ(360deg);
+            }
+        }
+
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                transform:
+                    scale(.85);
+
+                opacity:
+                    .6;
+            }
+
+            50% {
+                transform:
+                    scale(1.12);
+
+                opacity:
+                    1;
+            }
+        }
+
+
+        .intro-content {
+
+            position:
+                relative;
+
+            z-index:
+                5;
+
+            text-align:
+                center;
+
+            animation:
+                introContent
+                1.5s
+                .15s
+                cubic-bezier(.16,1,.3,1)
+                both;
+        }
+
+
+        .intro-emblem {
+
+            width:
+                72px;
+
+            height:
+                72px;
+
+            margin:
+                0 auto;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border:
+                1px solid
+                rgba(216,192,138,.7);
+
+            border-radius:
+                50%;
+
+            color:
+                var(--gold-light);
+
+            font-size:
+                18px;
+
+            font-weight:
+                600;
+
+            letter-spacing:
+                2px;
+
+            box-shadow:
+                inset 0 0 22px
+                rgba(216,192,138,.06),
+
+                0 0 40px
+                rgba(185,160,106,.12);
+
+            animation:
+                emblemFloat
+                4s
+                ease-in-out
+                infinite;
+        }
+
+
+        .intro-brand {
+
+            margin-top:
+                19px;
+
+            font-size:
+                24px;
+
+            font-weight:
+                600;
+
+            letter-spacing:
+                6px;
+        }
+
+
+        .intro-brand span {
+            color:
+                var(--gold-light);
+        }
+
+
+        .intro-sub {
+
+            margin-top:
+                10px;
+
+            color:
+                #4d4942;
+
+            font-size:
+                7px;
+
+            letter-spacing:
+                4px;
+        }
+
+
+        @keyframes introContent {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    translateY(22px)
+                    scale(.82)
+                    rotateX(12deg);
+            }
+
+            60% {
+
+                opacity:
+                    1;
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    translateY(0)
+                    scale(1)
+                    rotateX(0);
+            }
+        }
+
+
+        @keyframes emblemFloat {
+
+            0%,
+            100% {
+                transform:
+                    rotateY(-5deg)
+                    rotateX(2deg)
+                    translateY(0);
+            }
+
+            50% {
+                transform:
+                    rotateY(8deg)
+                    rotateX(-3deg)
+                    translateY(-5px);
+            }
+        }
+
+
+        @keyframes introExit {
+
+            0% {
+                opacity:
+                    1;
+            }
+
+            70% {
+                opacity:
+                    1;
+            }
+
+            100% {
+
+                opacity:
+                    0;
+
+                visibility:
+                    hidden;
+
+                transform:
+                    scale(1.025);
+            }
+        }
+
+
+        /* =========================================
+           BACKGROUND
+        ========================================== */
+
+        .background {
+
+            position:
+                fixed;
+
+            inset:
+                0;
+
+            z-index:
+                -2;
+
+            overflow:
+                hidden;
+
+            background:
+                #070707;
+        }
+
+
+        .background img {
+
+            width:
+                100%;
+
+            height:
+                100%;
+
+            object-fit:
+                cover;
+
+            filter:
+                brightness(.28)
+                contrast(1.08)
+                saturate(.55);
+
+            transform:
+                scale(1.14);
+
+            animation:
+                carReveal
+                3s
+                ease
+                forwards;
+        }
+
+
+        @keyframes carReveal {
+
+            from {
+
+                transform:
+                    scale(1.18)
+                    translateX(25px);
+
+                filter:
+                    brightness(.08)
+                    saturate(.2);
+            }
+
+            to {
+
+                transform:
+                    scale(1.04)
+                    translateX(0);
+
+                filter:
+                    brightness(.3)
+                    saturate(.6);
+            }
+        }
+
+
+        .background-overlay {
+
+            position:
+                absolute;
+
+            inset:
+                0;
+
+            background:
+
+                radial-gradient(
+                    ellipse at center,
+                    transparent,
+                    rgba(0,0,0,.8)
+                ),
+
+                linear-gradient(
+                    90deg,
+                    rgba(0,0,0,.73),
+                    rgba(0,0,0,.13),
+                    rgba(0,0,0,.68)
+                );
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================== */
+
+        .topbar {
+
+            position:
+                fixed;
+
+            top:
+                0;
+
+            left:
+                0;
+
+            width:
+                100%;
+
+            height:
+                78px;
+
+            padding:
+                0 5%;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            z-index:
+                20;
+
+            opacity:
+                0;
+
+            animation:
+                headerIn
+                .8s
+                2.8s
+                ease
+                forwards;
+        }
+
+
+        .logo {
+
+            color:
+                var(--white);
+
+            font-size:
+                19px;
+
+            font-weight:
+                600;
+
+            letter-spacing:
+                4px;
+
+            text-decoration:
+                none;
+        }
+
+
+        .logo span {
+            color:
+                var(--gold);
+        }
+
+
+        .location {
+
+            color:
+                #555149;
+
+            font-size:
+                7px;
+
+            letter-spacing:
+                2px;
+        }
+
+
+        @keyframes headerIn {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    translateY(-10px);
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        /* =========================================
+           LOGIN CARD
+        ========================================== */
+
+        .login-page {
+
+            min-height:
+                100vh;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            padding:
+                90px 20px;
+        }
+
+
+        .login-card {
+
+            width:
+                min(390px,100%);
+
+            padding:
+                38px 36px;
+
+            background:
+                rgba(7,7,7,.77);
+
+            border:
+                1px solid
+                rgba(255,255,255,.1);
+
+            backdrop-filter:
+                blur(24px);
+
+            -webkit-backdrop-filter:
+                blur(24px);
+
+            box-shadow:
+                0 35px 100px
+                rgba(0,0,0,.6);
+
+            opacity:
+                0;
+
+            transform:
+                translateY(35px);
+
+            animation:
+                cardIn
+                1s
+                2.7s
+                cubic-bezier(.16,1,.3,1)
+                forwards;
+        }
+
+
+        @keyframes cardIn {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    translateY(35px)
+                    scale(.98);
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+
+        /* =========================================
+           HEADING
+        ========================================== */
+
+        .heading {
+
+            text-align:
+                center;
+
+            margin-bottom:
+                30px;
+        }
+
+
+        .heading p {
+
+            color:
+                var(--gold);
+
+            font-size:
+                7px;
+
+            letter-spacing:
+                3px;
+
+            margin-bottom:
+                10px;
+        }
+
+
+        .heading h1 {
+
+            font-size:
+                46px;
+
+            font-weight:
+                500;
+
+            letter-spacing:
+                -3px;
+        }
+
+
+        .heading-line {
+
+            width:
+                24px;
+
+            height:
+                1px;
+
+            margin:
+                14px auto 0;
+
+            background:
+                var(--gold);
+        }
+
+
+        /* =========================================
+           FORM
+        ========================================== */
+
+        .group {
+
+            margin-bottom:
+                19px;
+        }
+
+
+        .group label {
+
+            display:
+                block;
+
+            color:
+                #87827a;
+
+            font-size:
+                8px;
+
+            margin-bottom:
+                7px;
+        }
+
+
+        .input {
+
+            width:
+                100%;
+
+            height:
+                47px;
+
+            padding:
+                0 13px;
+
+            border:
+                1px solid
+                rgba(255,255,255,.1);
+
+            border-radius:
+                2px;
+
+            background:
+                rgba(255,255,255,.025);
+
+            outline:
+                none;
+
+            color:
+                white;
+
+            font-family:
+                inherit;
+
+            font-size:
+                10px;
+
+            transition:
+                .3s ease;
+        }
+
+
+        .input::placeholder {
+            color:
+                #44413c;
+        }
+
+
+        .input:focus {
+
+            border-color:
+                rgba(185,160,106,.6);
+
+            background:
+                rgba(185,160,106,.025);
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 8px 28px
+                rgba(0,0,0,.18);
+        }
+
+
+        .password-row {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            margin-bottom:
+                7px;
+        }
+
+
+        .password-row label {
+            margin:
+                0;
+        }
+
+
+        .forgot {
+
+            border:
+                none;
+
+            background:
+                transparent;
+
+            color:
+                #55514a;
+
+            font-size:
+                7px;
+        }
+
+
+        .password-wrapper {
+
+            position:
+                relative;
+        }
+
+
+        .password-wrapper .input {
+
+            padding-right:
+                55px;
+        }
+
+
+        .show-password {
+
+            position:
+                absolute;
+
+            top:
+                50%;
+
+            right:
+                12px;
+
+            transform:
+                translateY(-50%);
+
+            border:
+                none;
+
+            background:
+                transparent;
+
+            color:
+                #55514a;
+
+            font-size:
+                7px;
+
+            cursor:
+                pointer;
+        }
+
+
+        .show-password:hover,
+        .forgot:hover {
+
+            color:
+                var(--gold);
+        }
+
+
+        /* =========================================
+           MESSAGE
+        ========================================== */
+
+        .message {
+
+            min-height:
+                18px;
+
+            margin:
+                8px 0;
+
+            text-align:
+                center;
+
+            font-size:
+                8px;
+
+            line-height:
+                1.6;
+        }
+
+
+        .message.error {
+            color:
+                var(--danger);
+        }
+
+
+        .message.success {
+            color:
+                var(--success);
+        }
+
+
+        .message a {
+
+            color:
+                var(--gold);
+
+            text-decoration:
+                underline;
+
+            text-underline-offset:
+                3px;
+        }
+
+
+        /* =========================================
+           REMEMBER
+        ========================================== */
+
+        .remember {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                8px;
+
+            margin:
+                3px 0 20px;
+
+            color:
+                #625e57;
+
+            font-size:
+                8px;
+
+            cursor:
+                pointer;
+        }
+
+
+        .remember input {
+            display:
+                none;
+        }
+
+
+        .check {
+
+            width:
+                14px;
+
+            height:
+                14px;
+
+            border:
+                1px solid
+                #35312d;
+
+            border-radius:
+                2px;
+
+            transition:
+                .25s ease;
+        }
+
+
+        .remember input:checked
+        + .check {
+
+            background:
+                var(--gold);
+
+            border-color:
+                var(--gold);
+        }
+
+
+        .remember input:checked
+        + .check::after {
+
+            content:
+                "✓";
+
+            display:
+                block;
+
+            color:
+                #050505;
+
+            text-align:
+                center;
+
+            font-size:
+                9px;
+        }
+
+
+        /* =========================================
+           BUTTON
+        ========================================== */
+
+        .login-button {
+
+            position:
+                relative;
+
+            width:
+                100%;
+
+            height:
+                49px;
+
+            border:
+                1px solid
+                var(--gold);
+
+            border-radius:
+                2px;
+
+            background:
+                var(--gold);
+
+            color:
+                #080706;
+
+            font-family:
+                inherit;
+
+            font-size:
+                8px;
+
+            font-weight:
+                700;
+
+            letter-spacing:
+                2px;
+
+            overflow:
+                hidden;
+
+            cursor:
+                pointer;
+
+            transition:
+                .3s ease;
+        }
+
+
+        .login-button::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            left:
+                -120%;
+
+            top:
+                0;
+
+            width:
+                60%;
+
+            height:
+                100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255,255,255,.42),
+                    transparent
+                );
+
+            transform:
+                skewX(-20deg);
+
+            transition:
+                left .7s ease;
+        }
+
+
+        .login-button:hover::before {
+            left:
+                140%;
+        }
+
+
+        .login-button:hover {
+
+            background:
+                var(--gold-light);
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(185,160,106,.15);
+        }
+
+
+        .login-button:disabled {
+
+            cursor:
+                not-allowed;
+
+            opacity:
+                .7;
+        }
+
+
+        /* =========================================
+           CREATE ACCOUNT
+        ========================================== */
+
+        .create-account {
+
+            margin-top:
+                25px;
+
+            padding-top:
+                20px;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,.06);
+
+            text-align:
+                center;
+        }
+
+
+        .create-account p {
+
+            color:
+                #55514a;
+
+            font-size:
+                8px;
+
+            margin-bottom:
+                9px;
+        }
+
+
+        .create-link {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                8px;
+
+            color:
+                #a5a098;
+
+            font-size:
+                9px;
+
+            transition:
+                .3s ease;
+        }
+
+
+        .create-link span {
+
+            color:
+                var(--gold);
+
+            font-size:
+                14px;
+
+            transition:
+                transform .3s ease;
+        }
+
+
+        .create-link:hover {
+            color:
+                white;
+        }
+
+
+        .create-link:hover span {
+            transform:
+                translateX(5px);
+        }
+
+
+        /* =========================================
+           SUCCESS
+        ========================================== */
+
+        .success-screen {
+
+            position:
+                fixed;
+
+            inset:
+                0;
+
+            z-index:
+                9998;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            background:
+                #070707;
+
+            opacity:
+                0;
+
+            visibility:
+                hidden;
+
+            pointer-events:
+                none;
+        }
+
+
+        .success-screen.active {
+
+            opacity:
+                1;
+
+            visibility:
+                visible;
+
+            transition:
+                opacity .5s ease;
+        }
+
+
+        .success-content {
+
+            text-align:
+                center;
+        }
+
+
+        .success-content p {
+
+            color:
+                #57534b;
+
+            font-size:
+                7px;
+
+            letter-spacing:
+                3px;
+
+            margin-bottom:
+                10px;
+        }
+
+
+        .success-content h2 {
+
+            font-size:
+                27px;
+
+            font-weight:
+                500;
+
+            letter-spacing:
+                4px;
+        }
+
+
+        .success-content h2 span {
+            color:
+                var(--gold);
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================== */
+
+        @media (max-width: 600px) {
+
+            body {
+                overflow-y:
+                    auto;
+            }
+
+
+            .topbar {
+
+                height:
+                    68px;
+
+                padding:
+                    0 5%;
+            }
+
+
+            .logo {
+                font-size:
+                    17px;
+            }
+
+
+            .location {
+                font-size:
+                    6px;
+
+                letter-spacing:
+                    1px;
+            }
+
+
+            .login-page {
+
+                padding:
+                    90px 5% 35px;
+            }
+
+
+            .login-card {
+
+                width:
+                    100%;
+
+                max-width:
+                    370px;
+
+                padding:
+                    31px 23px;
+
+                background:
+                    rgba(7,7,7,.83);
+            }
+
+
+            .heading h1 {
+
+                font-size:
+                    42px;
+            }
+
+
+            .intro-brand {
+
+                font-size:
+                    20px;
+            }
+
+
+            .intro-emblem {
+
+                width:
+                    62px;
+
+                height:
+                    62px;
+            }
+
+        }
+
+
+        @media (max-width: 380px) {
+
+            .login-card {
+                padding:
+                    27px 19px;
+            }
+
+
+            .heading h1 {
+                font-size:
+                    38px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         INTRO
+    ========================================== -->
+
+    <div class="intro">
+
+        <div class="intro-glow"></div>
+
+        <div class="intro-ring ring-one"></div>
+
+        <div class="intro-ring ring-two"></div>
+
+        <div class="intro-ring ring-three"></div>
+
+
+        <div class="intro-content">
+
+            <div class="intro-emblem">
+                DL
+            </div>
+
+
+            <div class="intro-brand">
+                DRIVE<span>LUX</span>
+            </div>
+
+
+            <div class="intro-sub">
+                PREMIUM MOBILITY
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         BACKGROUND
+    ========================================== -->
+
+    <div class="background">
+
+        <img
+            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90"
+            alt=""
+        >
+
+        <div class="background-overlay"></div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="topbar">
+
+        <a
+            href="login.html"
+            class="logo"
+        >
+            DRIVE<span>LUX</span>
+        </a>
+
+
+        <span class="location">
+            UAE · PREMIUM RENTALS
+        </span>
+
+    </header>
+
+
+
+    <!-- =========================================
+         LOGIN
+    ========================================== -->
+
+    <main class="login-page">
+
+        <section class="login-card">
+
+
+            <div class="heading">
+
+                <p>
+                    WELCOME BACK
+                </p>
+
+                <h1>
+                    Sign in
+                </h1>
+
+                <div class="heading-line"></div>
+
+            </div>
+
+
+
+            <form
+                id="loginForm"
+                novalidate
+            >
+
+
+                <!-- EMAIL -->
+
+                <div class="group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        class="input"
+                        type="email"
+                        id="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <small
+                        id="emailError"
+                        class="message error"
+                    ></small>
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="group">
+
+                    <div class="password-row">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <button
+                            type="button"
+                            class="forgot"
+                            id="forgotButton"
+                        >
+                            Forgot?
+                        </button>
+
+                    </div>
+
+
+                    <div class="password-wrapper">
+
+                        <input
+                            class="input"
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            id="showPassword"
+                        >
+                            SHOW
+                        </button>
+
+                    </div>
+
+                    <small
+                        id="passwordError"
+                        class="message error"
+                    ></small>
+
+                </div>
+
+
+
+                <!-- REMEMBER -->
+
+                <label class="remember">
+
+                    <input
+                        type="checkbox"
+                        id="remember"
+                    >
+
+                    <span class="check"></span>
+
+                    Remember me
+
+                </label>
+
+
+
+                <!-- MESSAGE -->
+
+                <div
+                    id="loginMessage"
+                    class="message"
+                ></div>
+
+
+
+                <!-- SIGN IN -->
+
+                <button
+                    type="submit"
+                    class="login-button"
+                    id="loginButton"
+                >
+                    SIGN IN
+                </button>
+
+
+            </form>
+
+
+
+            <!-- CREATE ACCOUNT -->
+
+            <div class="create-account">
+
+                <p>
+                    Don't have an account?
+                </p>
+
+
+                <a
+                    href="signup.html"
+                    class="create-link"
+                >
+
+                    Create an account
+
+                    <span>
+                        →
+                    </span>
+
+                </a>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================================
+         SUCCESS
+    ========================================== -->
+
+    <div
+        class="success-screen"
+        id="successScreen"
+    >
+
+        <div class="success-content">
+
+            <p>
+                WELCOME BACK
+            </p>
+
+            <h2>
+                DRIVE<span>LUX</span>
+            </h2>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+        "use strict";
+
+
+        /* =========================================
+           ELEMENTS
+        ========================================== */
+
+        const loginForm =
+            document.getElementById(
+                "loginForm"
+            );
+
+
+        const emailInput =
+            document.getElementById(
+                "email"
+            );
+
+
+        const passwordInput =
+            document.getElementById(
+                "password"
+            );
+
+
+        const showPassword =
+            document.getElementById(
+                "showPassword"
+            );
+
+
+        const remember =
+            document.getElementById(
+                "remember"
+            );
+
+
+        const emailError =
+            document.getElementById(
+                "emailError"
+            );
+
+
+        const passwordError =
+            document.getElementById(
+                "passwordError"
+            );
+
+
+        const loginMessage =
+            document.getElementById(
+                "loginMessage"
+            );
+
+
+        const loginButton =
+            document.getElementById(
+                "loginButton"
+            );
+
+
+        const successScreen =
+            document.getElementById(
+                "successScreen"
+            );
+
+
+        const forgotButton =
+            document.getElementById(
+                "forgotButton"
+            );
+
+
+        /* =========================================
+           SHOW PASSWORD
+        ========================================== */
+
+        showPassword.addEventListener(
+            "click",
+            () => {
+
+                if (
+                    passwordInput.type ===
+                    "password"
+                ) {
+
+                    passwordInput.type =
+                        "text";
+
+                    showPassword.textContent =
+                        "HIDE";
+
+                }
+                else {
+
+                    passwordInput.type =
+                        "password";
+
+                    showPassword.textContent =
+                        "SHOW";
+
+                }
+
+            }
+        );
+
+
+        /* =========================================
+           REGISTERED ACCOUNT MESSAGE
+        ========================================== */
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        const registered =
+            params.get(
+                "registered"
+            );
+
+
+        if (registered) {
+
+            emailInput.value =
+                registered;
+
+
+            loginMessage.textContent =
+                "Account created. Please sign in.";
+
+            loginMessage.className =
+                "message success";
+
+        }
+
+
+        /* =========================================
+           GET SAVED USERS
+        ========================================== */
+
+        function getUsers() {
+
+            const saved =
+                localStorage.getItem(
+                    "driveluxUsers"
+                );
+
+
+            if (!saved) {
+                return [];
+            }
+
+
+            try {
+
+                const users =
+                    JSON.parse(
+                        saved
+                    );
+
+
+                return Array.isArray(users)
+                    ? users
+                    : [];
+
+            }
+            catch {
+
+                return [];
+
+            }
+
+        }
+
+
+        /* =========================================
+           EMAIL VALIDATION
+        ========================================== */
+
+        function validEmail(
+            email
+        ) {
+
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+                .test(email);
+
+        }
+
+
+        /* =========================================
+           LOGIN
+        ========================================== */
+
+        loginForm.addEventListener(
+            "submit",
+            (event) => {
+
+                event.preventDefault();
+
+
+                emailError.textContent =
+                    "";
+
+                passwordError.textContent =
+                    "";
+
+                loginMessage.textContent =
+                    "";
+
+                loginMessage.className =
+                    "message";
+
+
+                const email =
+                    emailInput.value
+                        .trim()
+                        .toLowerCase();
+
+
+                const password =
+                    passwordInput.value;
+
+
+                /* VALIDATION */
+
+                if (!email) {
+
+                    emailError.textContent =
+                        "Please enter your email.";
+
+                    return;
+
+                }
+
+
+                if (
+                    !validEmail(email)
+                ) {
+
+                    emailError.textContent =
+                        "Please enter a valid email.";
+
+                    return;
+
+                }
+
+
+                if (!password) {
+
+                    passwordError.textContent =
+                        "Please enter your password.";
+
+                    return;
+
+                }
+
+
+                /* FIND USER */
+
+                const users =
+                    getUsers();
+
+
+                const user =
+                    users.find(
+                        account =>
+                            account.email
+                                .toLowerCase() ===
+                            email
+                    );
+
+
+                /* NO ACCOUNT */
+
+                if (!user) {
+
+                    loginMessage.innerHTML =
+                        `
+                        Account not found.
+                        <a href="signup.html">
+                            Create an account →
+                        </a>
+                        `;
+
+                    loginMessage.className =
+                        "message error";
+
+                    return;
+
+                }
+
+
+                /* WRONG PASSWORD */
+
+                if (
+                    user.password !==
+                    password
+                ) {
+
+                    passwordError.textContent =
+                        "Incorrect password.";
+
+                    return;
+
+                }
+
+
+                /* LOGIN SUCCESS */
+
+                localStorage.setItem(
+                    "driveluxLoggedIn",
+                    "true"
+                );
+
+
+                localStorage.setItem(
+                    "driveluxCurrentUser",
+                    JSON.stringify({
+                        id:
+                            user.id,
+
+                        name:
+                            user.name,
+
+                        email:
+                            user.email,
+
+                        phone:
+                            user.phone
+                    })
+                );
+
+
+                if (
+                    remember.checked
+                ) {
+
+                    localStorage.setItem(
+                        "driveluxRemember",
+                        "true"
+                    );
+
+                }
+                else {
+
+                    localStorage.removeItem(
+                        "driveluxRemember"
+                    );
+
+                }
+
+
+                /* BUTTON */
+
+                loginButton.disabled =
+                    true;
+
+                loginButton.textContent =
+                    "ENTERING DRIVELUX...";
+
+
+                /* SUCCESS ANIMATION */
+
+                successScreen.classList.add(
+                    "active"
+                );
+
+
+                /* HOME */
+
+                setTimeout(
+                    () => {
+
+                        window.location.href =
+                            "home.html";
+
+                    },
+                    1400
+                );
+
+            }
+        );
+
+
+        /* =========================================
+           FORGOT
+        ========================================== */
+
+        forgotButton.addEventListener(
+            "click",
+            () => {
+
+                alert(
+                    "Password recovery will be added later."
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
